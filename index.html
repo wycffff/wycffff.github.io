@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f4">
+  <meta name="theme-color" content="#07090e">
   <title>Yechuan Wei — AI products, built end to end</title>
   <meta name="description" content="Yechuan Wei, software developer in Turku, Finland. Silto real-time Chinese–Finnish interpreter, AI that reads engineering drawings, and a voice interview platform.">
   <meta property="og:title" content="Yechuan Wei — AI products, built end to end">
@@ -15,185 +15,332 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/v2.css">
-  <script src="assets/silto-demo.js" defer></script>
+  <script>
+    const pageRoot = document.documentElement;
+    pageRoot.classList.add('deck-js');
+    let startWithMotion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { startWithMotion &&= sessionStorage.getItem('portfolio-motion') !== 'paused'; } catch {}
+    if (startWithMotion && ['', '#intro', '#main', '#name'].includes(location.hash)) pageRoot.dataset.opening = 'blank';
+  </script>
+  <link rel="stylesheet" href="assets/chapter-silto.css">
+  <link rel="stylesheet" href="assets/chapter-weld.css">
+  <link rel="stylesheet" href="assets/chapter-research.css">
+  <link rel="stylesheet" href="assets/one-line.css">
+  <link rel="stylesheet" href="assets/night.css">
+  <script src="assets/scene-lines.js" defer></script>
+  <script src="assets/portfolio-line.js" defer></script>
+  <script src="assets/chapter-silto.js" defer></script>
+  <script src="assets/chapter-weld.js" defer></script>
+  <script src="assets/chapter-research.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="mast wrap">
-    <a class="brand" href="./" aria-label="Yechuan Wei, home"><img src="assets/mark.svg" alt="" width="34" height="34"> Yechuan Wei</a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="cv.html">Résumé</a><a class="nav-contact" href="#contact">Contact</a></nav>
+  <a class="skip" href="#main">Skip to current page</a>
+  <header class="folio-head wrap">
+    <a class="folio-brand" href="#intro" aria-label="Wei Yechuan, introduction"><svg viewBox="0 0 42 30" aria-hidden="true"><path d="M1 15h7c3 0 3-9 5-9s2 18 5 18S21 2 24 2s2 19 5 19 3-6 6-6h6"/></svg>Wei Yechuan</a>
+    <nav aria-label="Main navigation"><a href="#silto" data-nav="work">Work</a><a href="#skills" data-nav="skills">Skills</a><a href="#about" data-nav="about">About</a><a href="cv.html" class="nav-cv">Résumé</a><a class="nav-contact" href="#contact" data-nav="contact">Contact</a></nav>
   </header>
-  <main id="main">
-
-    <section class="hero-v2 wrap" aria-labelledby="name">
-      <div class="intro">
-        <p class="eyebrow"><span class="blue-line"></span> Software developer <span aria-hidden="true">/</span> Applied AI <span aria-hidden="true">/</span> Turku</p>
-        <h1 id="name">Yechuan <em>Wei.</em></h1>
-        <p class="intro-copy">I build AI products that work in the real world – from the first prototype to something people use.</p>
-        <div class="proof"><span>Speech AI</span><span>LLM translation</span><span>Vision-language models</span><span>AI agents</span><span>Full-stack</span></div>
-        <div class="actions"><a class="button primary" href="#work">See my work</a><a class="text-link" href="https://silto.fi">silto.fi</a><a class="text-link" href="cv.html">Résumé</a></div>
-      </div>
-
-      <figure class="demo" data-silto-demo aria-label="Animated demonstration of the Silto interpreter app">
-        <div class="phone">
-          <div class="screen">
-            <section class="pane fi">
-              <div class="pane-head">Suomi <button class="flip-btn" tabindex="-1">Käännä näkymä ⟲</button></div>
-              <div class="pane-body"></div>
-              <div class="idle">Odotetaan puhetta</div>
-            </section>
-            <div class="mid">
-              <svg class="wave" viewBox="0 0 260 40" preserveAspectRatio="none" aria-hidden="true"><path/><path/><path/></svg>
-              <button class="main-btn" tabindex="-1">▶ 开始</button>
-              <span class="status">点击开始</span>
-            </div>
-            <section class="pane zh">
-              <div class="pane-head">中文 <button class="zoom-btn" tabindex="-1">点此放大 ⤢</button></div>
-              <div class="pane-body"></div>
-            </section>
-            <span class="tap" aria-hidden="true"></span>
-          </div>
-        </div>
-        <ol class="demo-steps" aria-hidden="true"><li>Start</li><li>Chinese speaks</li><li>Finnish speaks</li><li>Flip view</li><li>Enlarge</li><li>End</li></ol>
-        <figcaption class="demo-caption">Silto at a doctor’s visit · animated walkthrough · <button class="demo-replay">replay</button></figcaption>
-      </figure>
-    </section>
-
-    <section id="work" class="work wrap" aria-labelledby="work-title">
-      <div class="section-heading"><h2 id="work-title">Selected <em>work.</em></h2><span class="meta">2026</span></div>
-
-      <!-- SILTO -->
-      <article class="case" id="silto">
-        <div class="case-head">
-          <div>
-            <p class="eyebrow micro">Own product · Android · silto.fi <span class="tag-ai">AI</span></p>
-            <h3>Silto</h3>
-            <p class="lede">Real-time Chinese ⇄ Finnish interpretation for face-to-face conversations – at the doctor’s, at school, at an office counter. Speech recognition, an LLM translator and speech synthesis work together in about one second. Very few tools are built for this language pair. I designed and built the whole product on my own.</p>
-            <ul class="stack"><li>Flutter</li><li>Node.js</li><li>WebSocket</li><li>Speechmatics</li><li>Azure Speech</li><li>OpenAI API</li><li>PostgreSQL</li><li>Stripe</li></ul>
-          </div>
-          <a class="button primary" href="https://silto.fi">Visit silto.fi</a>
-        </div>
-        <div class="case-grid">
-          <div class="hard">
-            <h4>The hard parts</h4>
-            <ol>
-              <li><b>Finnish speech recognition</b><div class="p">General speech models misheard everyday spoken Finnish and cut long turns in the middle of a sentence.</div><div class="s">I compared speech engines on real Finnish recordings, including colloquial speech, chose Speechmatics’ real-time medical model, and tuned voice detection so long turns stay whole.</div></li>
-              <li><b>Chinese sentence breaking</b><div class="p">Chinese has no spaces, so the system treated a whole passage as one “word” and never split it for translation.</div><div class="s">Unicode word segmentation for Chinese, and complete confirmed sentences translated together instead of fragments.</div></li>
-              <li><b>Which language is being spoken?</b><div class="p">Pressing a button before every turn breaks a conversation, but guessing the language wrong sends speech to the wrong recogniser.</div><div class="s">An automatic direction decision – first built in three layers, then simplified to two (Azure language identification + an LLM check), with a leaner server pipeline behind it.</div></li>
-              <li><b>Translation that doesn’t jump</b><div class="p">Speech recognition keeps changing its guess while people talk; translating every guess makes the screen jump.</div><div class="s">Live drafts are only shown; confirmed text goes to the OpenAI API, and a late correction replaces the earlier line.</div></li>
-              <li><b>Medical accuracy</b><div class="p">A missed “not” or a wrong dose can be dangerous.</div><div class="s">A test set of medical sentences checks negations, numbers, doses and units – it decided which translation model we use.</div></li>
-            </ol>
-          </div>
-          <div class="two">
-            <figure class="shot"><img src="assets/silto-real.webp" width="448" height="881" loading="lazy" alt="Silto during a live test: Finnish speech at the top, Chinese translation at the bottom."><figcaption>Real screen from a live test</figcaption></figure>
-            <div class="facts" style="grid-template-columns:1fr;margin-top:0">
-              <div><b>≈ 1 s</b><span>from speech to translation on screen (median)</span></div>
-              <div><b>500+</b><span>automated tests for the speech and translation pipeline</span></div>
-              <div><b>3 → 2</b><span>layers in the language-direction decision after redesign</span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- WELD -->
-      <article class="case" id="weld">
-        <div class="case-head">
-          <div>
-            <p class="eyebrow micro">CoRe research group · Turku UAS · internship <span class="tag-ai">AI</span></p>
-            <h3>AI that reads engineering drawings</h3>
-            <p class="lede">An AI assistant that reads piping drawings, finds every weld and keeps its history from fabrication to inspection – and turns 2D drawings into 3D models.</p>
-            <ul class="stack"><li>Python</li><li>Vision-language models</li><li>Topology / graphs</li><li>OpenCV</li><li>OCR</li><li>FLUX</li><li>TripoSR</li><li>OpenAI tool calling</li></ul>
-          </div>
-          <a class="button" href="https://github.com/wycffff/Weld_map_understanding_and_weld_traceability_assistant">Source code</a>
-        </div>
-        <div class="pipeline">
-          <figure><div class="img"><img src="assets/weld-1-drawing.webp" alt="Isometric piping drawing." loading="lazy"></div><figcaption><b>1 · Drawing</b>Every factory draws differently</figcaption></figure>
-          <figure><div class="img"><img src="assets/weld-2-topology.webp" alt="Pipe route extracted and highlighted on the drawing." loading="lazy"></div><figcaption><b>2 · Topology</b>The pipe network as a graph – AI can now read it</figcaption></figure>
-          <figure><div class="img"><img src="assets/weld-4-intermediate.webp" alt="AI-generated 3D-style image of the pipe." loading="lazy"></div><figcaption><b>3 · Intermediate image</b>Generated to suit the 3D model</figcaption></figure>
-          <figure><div class="img"><img src="assets/weld-5-mesh.webp" alt="3D mesh previews of the pipe." loading="lazy"></div><figcaption><b>4 · 3D model</b>Built by TripoSR</figcaption></figure>
-        </div>
-        <div class="case-grid" style="margin-top:1.6rem">
-          <div class="hard">
-            <h4>The hard parts</h4>
-            <ol>
-              <li><b>No two drawings are alike</b><div class="p">There is no common standard: every company and every factory draws pipes, symbols and weld marks its own way. Vision-language models could describe a drawing, but could not reliably find the welds on one they had never seen.</div><div class="s">Topology first: I extract the pipe network as a graph – pipes, bends, junctions – which is the same in every drawing style. On that structure the VLM and OCR can read the labels and locate the welds. Every weld and drawing number was found on our test drawings.</div></li>
-              <li><b>2D to 3D</b><div class="p">Image-to-3D models are transformers trained on pictures of real objects. Black lines on white paper mean nothing to them.</div><div class="s">An intermediate layer. Working back from how 3D generation models read images, I defined what the ideal input picture looks like; a local LLM turns the topology into exact constraints, FLUX generates that picture, and TripoSR builds the 3D model from it. Very few have tried this route.</div></li>
-            </ol>
-          </div>
-          <div>
-            <figure class="shot small-shot"><img src="assets/weld-3-telegram.webp" width="680" height="495" loading="lazy" alt="Telegram agent placing welds on a drawing."><figcaption>Field use: a Telegram agent records welds, progress and photos by chat</figcaption></figure>
-          </div>
-        </div>
-      </article>
-
-      <!-- AI INTERVIEW -->
-      <article class="case" id="interview">
-        <div class="case-head">
-          <div>
-            <p class="eyebrow micro">INSIGHT Lab · Turku UAS · internship · main developer <span class="tag-ai">AI</span></p>
-            <h3>AI Interview</h3>
-            <p class="lede">From a simple demo to a commercial-grade SaaS product. People answer a questionnaire by speaking, the AI asks follow-up questions and writes the report – and an organisation can run it exactly the way its business, budget and data rules require. This is where my ten years of running a business went into the product.</p>
-            <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Docker</li><li>Kubernetes</li><li>Whisper</li><li>Ollama</li><li>OpenAI API</li></ul>
-          </div>
-        </div>
-        <figure class="shot wide-video"><video src="assets/ai-interview-promo.mp4" poster="assets/interview-poster.webp" controls preload="none" playsinline></video><figcaption>Product video (2:26)</figcaption></figure>
-        <div class="deploy"><span>Local AI (Whisper + Ollama)</span><span>Cloud AI APIs</span><span>Own server or a laptop</span><span>Kubernetes / CSC Rahti</span></div>
-        <div class="cap-grid">
-          <div><b>Any deployment</b><p>One-command install on Windows or Linux, a public HTTPS server, or a Kubernetes cluster. Switch AI providers without breaking a single invitation link.</p></div>
-          <div><b>Built for organisations</b><p>Staff roles, versioned questionnaires, invitation links and QR codes, English and Finnish, PDF / Word / JSON reports.</p></div>
-          <div><b>AI with limits</b><p>Staff decide per question whether the AI may ask back, why, and at most how often. Malformed AI output is validated and repaired.</p></div>
-          <div><b>Reliable</b><p>Background jobs with leases, heartbeats and retries resume by themselves after a crash or restart.</p></div>
-          <div><b>Privacy-ready</b><p>Data stays in-house if needed; retention, privacy requests, deletion records, backup and restore are built in.</p></div>
-          <div><b>Documented</b><p>Complete user manuals in English and Finnish for installation, operation and maintenance.</p></div>
-        </div>
-        <div class="mini-shots">
-          <figure class="shot"><img src="assets/interview-admin.webp" width="1100" height="619" loading="lazy" alt="AI Interview staff view with published questionnaires."><figcaption>Staff: questionnaires</figcaption></figure>
-          <figure class="shot"><img src="assets/interview-mobile.webp" width="375" height="811" loading="lazy" alt="AI Interview on a phone: the respondent answers by voice."><figcaption>Respondent: answer by voice</figcaption></figure>
-        </div>
-      </article>
-
-      <!-- THESIS -->
-      <article class="case" id="thesis">
-        <div class="case-head">
-          <div>
-            <p class="eyebrow micro">Bachelor’s thesis · AI research on supercomputers <span class="tag-ai">AI</span></p>
-            <h3>Can a fly brain drive a car?</h3>
-            <p class="lede">I am not a biologist – but with AI and machine learning I can explore frontier biology. I connected a neural network built from the real wiring of a fruit-fly brain to a driving simulator and trained it with reinforcement learning to steer from camera images, running the experiments on CSC’s Roihu supercomputer.</p>
-            <ul class="stack"><li>PyTorch</li><li>Reinforcement learning (PPO)</li><li>Unity simulator</li><li>CSC Roihu</li><li>Slurm</li></ul>
-          </div>
-          <a class="button" href="https://wycffff.github.io/fly-connectome-driving/">Full story</a>
-        </div>
-        <div class="case-grid">
-          <figure class="shot"><img src="assets/thesis-brain.webp" width="1200" height="675" loading="lazy" alt="Rendering of the fruit-fly brain connectome."><figcaption>The fruit-fly brain wiring used as the neural core</figcaption></figure>
-          <div>
-            <div class="facts">
-              <div><b>176,422</b><span>neurons in the model</span></div>
-              <div><b>32</b><span>simulators in parallel on one Roihu GPU</span></div>
-              <div><b>238</b><span>recorded experiments and jobs</span></div>
-            </div>
-            <figure class="shot" style="margin-top:1rem"><img src="assets/thesis-road.webp" width="1112" height="196" loading="lazy" alt="Camera frames from the simulated car."><figcaption>What the fly brain sees: the car’s camera</figcaption></figure>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="skills wrap" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading"><h2 id="skills-title">What I <em>build.</em></h2></div>
-      <div class="skill-grid">
-        <div><h3>AI applications</h3><p>LLM translation and analysis, AI agents with tool calling, vision-language models, OCR and computer vision.</p><ul class="stack"><li>OpenAI API</li><li>Ollama</li><li>VLMs</li><li>OpenCV</li><li>PyTorch</li></ul></div>
-        <div><h3>Speech and real-time</h3><p>Streaming speech recognition, translation and speech synthesis, with live updates between app and server.</p><ul class="stack"><li>Speechmatics</li><li>Azure Speech</li><li>Whisper</li><li>WebSocket</li><li>MQTT</li></ul></div>
-        <div><h3>Backend and data</h3><p>REST APIs, data models, background jobs that recover from failures, accounts and payments.</p><ul class="stack"><li>Python</li><li>FastAPI</li><li>Node.js</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
-        <div><h3>Apps and deployment</h3><p>Mobile and web front ends, Docker packaging and cloud deployment, with manuals for the people who run them.</p><ul class="stack"><li>Flutter</li><li>Next.js</li><li>TypeScript</li><li>Docker</li><li>Azure</li></ul></div>
+  <main class="deck-main" id="main" tabindex="-1">
+    <section class="deck-scene intro-scene" id="intro" data-title="Introduction" data-active aria-labelledby="name">
+      <div class="intro-composition">
+        <p class="intro-role">Software developer <i>/</i> Applied AI</p>
+        <h1 id="name"><span class="intro-hello"><span class="w">Hi,</span> <span class="w">I’m</span></span> <em class="intro-name"><span class="w">Wei</span> <span class="w">Yechuan.</span></em></h1>
+        <p class="intro-alias"><span class="w">You</span> <span class="w">can</span> <span class="w">call</span> <span class="w">me</span> <em class="w">Wille.</em></p>
+        <div class="intro-signal" aria-hidden="true"><svg viewBox="0 0 1200 140" preserveAspectRatio="none">
+          <defs><linearGradient id="water-tone"><stop stop-color="#7ac6bf" stop-opacity=".2"/><stop offset=".18" stop-color="#6ac2c0"/><stop offset=".47" stop-color="#477fd4"/><stop offset=".75" stop-color="#9089df"/><stop offset="1" stop-color="#a697de" stop-opacity=".28"/></linearGradient></defs>
+          <g stroke="url(#water-tone)" fill="none" stroke-linecap="round"><path class="voice-echo"/><path class="voice-echo"/><path class="voice-echo"/><path class="intro-water" data-scene-line d="M0 70H185C370 70 385 62 435 50S518 110 569 73 624 22 678 58 746 88 796 72 938 70 1200 70"/></g>
+        </svg></div>
+        <p class="intro-message">I build AI tools for conversations across languages,<br class="wide-break"> engineering drawings, and voice interviews.</p>
+        <div class="intro-actions"><a class="button primary" href="#silto">Explore my work</a><a class="text-link" href="cv.html">View résumé</a></div>
       </div>
     </section>
 
-    <section class="about wrap" id="about" aria-labelledby="about-title">
-      <div><p class="eyebrow micro">About me</p><h2 id="about-title">Based in <em>Turku.</em></h2></div>
-      <div class="bio"><p>Before I wrote software, I ran my own business in China for ten years. Now I build AI tools I wish I could have put into people’s hands back then.</p><p>I graduate in ICT (Data Engineering and AI) from Turku University of Applied Sciences in December 2026. I’m a TPS season-ticket holder, I go fishing, and I plan to build my career here.</p><a class="text-link" href="cv.html">Education and experience</a></div>
-    </section>
-
-    <section id="contact" class="contact" aria-labelledby="contact-title"><div class="wrap contact-inner"><div><p class="eyebrow micro">Contact</p><h2 id="contact-title">Let’s <em>talk.</em></h2><p>Have a role in mind? Email me or reach me on LinkedIn.</p></div><div class="contact-links"><a class="button" href="mailto:wycfff@gmail.com">wycfff@gmail.com</a><a class="text-link" href="https://www.linkedin.com/in/yechuan-wei-78a9b0292/">LinkedIn</a><a class="text-link" href="https://github.com/wycffff">GitHub</a></div></div></section>
-  </main>
-  <footer class="wrap footer"><span>Yechuan Wei</span><a href="#main">Back to top</a></footer>
+<section class="deck-scene project-scene" id="silto" data-title="Silto" aria-labelledby="silto-title"><div class="page-inner wrap"><article id="silto-project" class="silto-chapter" aria-labelledby="silto-title">
+        <div class="si-copy">
+          <p class="si-kicker">Independent developer · Android</p>
+          <h3 id="silto-title">Silto</h3>
+          <p class="si-subtitle">One phone between two people speaking Chinese and Finnish.</p>
+          <p class="si-body">I separated live speech drafts from confirmed sentences so the translation stays steady as each person reads.</p>
+          <ul class="tech-row" aria-label="Technologies"><li>Flutter</li><li>Node.js</li><li>WebSocket</li><li>Speechmatics</li><li>Azure Speech</li><li>OpenAI API</li><li>PostgreSQL</li></ul>
+          <dl class="si-metrics">
+            <div><dt>≈ 1 s</dt><dd>median translation time</dd></div>
+            <div><dt>500+</dt><dd>pipeline tests</dd></div>
+          </dl>
+          <div class="si-actions">
+          <a class="si-link" href="https://silto.fi">Visit silto.fi</a>
+          <details class="si-notes">
+            <summary>Engineering notes</summary>
+            <p>I designed and built the app, speech pipeline and service. At a school, clinic or service desk, two people can share one phone. Each speaks their own language and reads the other person’s words on their side of the screen.</p>
+            <dl>
+              <dt>Finding the end of a thought</dt>
+              <dd>Spoken Finnish can run several sentences together. Chinese has no spaces to mark word boundaries. I tuned turn detection on Finnish recordings and used Unicode segmentation for Chinese so the translator receives complete thoughts.</dd>
+              <dt>Recognising either speaker</dt>
+              <dd>I compared speech engines on real Finnish recordings, including colloquial speech. I chose Speechmatics’ real-time medical model and simplified language detection from three layers to two, using Azure language identification and an LLM check.</dd>
+              <dt>Stable text while people talk</dt>
+              <dd>The app shows drafts as people speak. It sends confirmed text to the translator and replaces earlier lines when a late correction arrives.</dd>
+              <dt>Checking the details</dt>
+              <dd>A medical test set covers negations, numbers, doses and units. I used those results to choose the translation model.</dd>
+            </dl>
+            <p class="si-tech">Payments: Stripe.</p>
+            <p>The recording shows the Flutter app on a Samsung Android phone using a scripted bilingual test conversation.</p>
+            <a class="text-link" href="assets/silto-android-session.mp4">View the full-size Android recording</a>
+          </details>
+          </div>
+        </div>
+        <figure class="si-demo" aria-labelledby="si-caption">
+          <div class="si-stage" data-thread-stage>
+            <div class="si-recording">
+              <video class="si-film" width="720" height="1544" preload="none" muted playsinline loop
+                poster="assets/silto-android-session.webp" aria-label="Silto on Android. A Chinese speaker asks where to return a form. The Finnish speaker replies that it can be left at the counter. Silto then rotates the Finnish panel and expands the Chinese panel.">
+                <source src="assets/silto-android-session.mp4" type="video/mp4">
+                <a href="assets/silto-android-session.mp4">View the Silto Android recording</a>
+              </video>
+              <svg class="si-trace" viewBox="0 0 144 309" aria-hidden="true" focusable="false">
+                <path data-scene-line d="M5 151C30 151 44 153 64 149S87 153 101 151 126 151 139 151" fill="none" stroke="none"/>
+              </svg>
+            </div>
+          </div>
+          <figcaption id="si-caption">
+            <a href="assets/silto-android-session.mp4" aria-label="Open full-size Silto Android recording">Android recording</a>
+            <button type="button" class="si-playback" hidden>Pause</button>
+          </figcaption>
+        </figure>
+      </article></div></section>
+<section class="deck-scene project-scene" id="weld" data-title="Weld agent" aria-labelledby="weld-title"><div class="page-inner wrap"><article id="weld-project" class="weld-chapter" aria-labelledby="weld-title">
+        <div class="weld-layout">
+          <div class="weld-copy">
+            <p class="weld-kicker">CoRe research group · Turku UAS</p>
+            <h3 id="weld-title">Weld <span class="weld-title-long">traceability </span><em>agent.</em></h3>
+            <p class="weld-lede">How do you find a weld when every factory draws its pipes differently?</p>
+            <p class="weld-overview">I followed the pipe itself. Its connected segments form a graph that locates welds on paper and guides a 3D reconstruction.</p>
+            <p class="weld-mobile-summary">I follow the pipe through a drawing to find its welds and reconstruct its shape in 3D.</p>
+            <ul class="tech-row" aria-label="Technologies"><li>Python</li><li>OpenCV</li><li>Graph topology</li><li>OCR + VLMs</li><li>FLUX</li><li>TripoSR</li><li>OpenAI tool calling</li></ul>
+          </div>
+          <figure class="weld-workbench" data-step="0" aria-label="Drawing-to-mesh walkthrough">
+            <div class="weld-worktop"><button type="button" class="weld-play" hidden>Pause inspection</button></div>
+            <div class="weld-paper" data-thread-stage>
+              <svg class="weld-instrument" viewBox="86 3 444 345" aria-hidden="true">
+                <defs>
+                  <filter id="weld-glow" filterUnits="userSpaceOnUse" x="86" y="3" width="444" height="345"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  <clipPath id="weld-page-crop"><rect x="118" y="12" width="360" height="333"/></clipPath>
+                  <mask id="weld-flux-reveal" maskUnits="userSpaceOnUse" x="125" y="5" width="350" height="350">
+                    <path class="weld-reveal" fill="none" stroke="white" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+                  </mask>
+                </defs>
+                <g class="weld-draft" clip-path="url(#weld-page-crop)">
+                  <image href="assets/chapter-weld-input.jpg" x="0" y="0" width="212" height="300" transform="matrix(1.4627575 .000428 -.000428 1.4627575 142.9385 25.2788)"/>
+                </g>
+                <g class="weld-flux-object">
+                  <image class="weld-flux-proof" href="assets/chapter-weld-flux.webp" x="130" y="11" width="340" height="340"/>
+                  <image href="assets/chapter-weld-flux.webp" x="130" y="11" width="340" height="340" mask="url(#weld-flux-reveal)"/>
+                </g>
+                <g class="weld-mesh-object">
+                  <image class="weld-mesh-proof" href="assets/chapter-weld-mesh-first.webp" x="130" y="10" width="340" height="340"/>
+                  <svg x="130" y="10" width="340" height="340" viewBox="0 0 280 280" overflow="hidden">
+                    <image class="weld-turntable" width="3360" height="2240" x="0" y="0"/>
+                    <image class="weld-turntable-next" width="3360" height="2240" x="0" y="0"/>
+                  </svg>
+                </g>
+                <path class="weld-memory" d="M195 302L211 287V141"/>
+                <g class="weld-rulers">
+                  <path class="weld-dimension"/>
+                  <text class="weld-value"></text>
+                </g>
+                <g class="weld-joints"></g>
+                <path class="weld-line" data-scene-line d="M195 302L209 288Q212 284 212 277V227"/>
+                <g class="weld-probe" transform="translate(212 227)">
+                  <circle class="weld-bloom" r="8"/><circle class="weld-tip" r="3.5"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="weld-panel">
+              <div class="weld-steps" aria-label="Reconstruction stages" role="group" hidden>
+                <button type="button" data-choice="0" aria-pressed="true">Drawing</button>
+                <button type="button" data-choice="1" aria-pressed="false">Topology</button>
+                <button type="button" data-choice="2" aria-pressed="false">FLUX image</button>
+                <button type="button" data-choice="3" aria-pressed="false">3D mesh</button>
+              </div>
+              <p class="weld-caption">The probe measures connected pipe spans in source-image pixels.</p>
+              <label class="weld-rotation" hidden>Rotate mesh <input type="range" min="0" max="359" value="0" step="1" aria-label="Mesh viewing angle"></label>
+            </figcaption>
+          </figure>
+        </div>
+        <details class="weld-notes">
+          <summary>Engineering notes and source</summary>
+                    <a class="text-link" href="https://github.com/wycffff/Weld_map_understanding_and_weld_traceability_assistant">Source code</a>
+          <div class="weld-note-grid">
+            <div>
+              <h4>Read the geometry first</h4>
+              <p>Vision-language models could describe unfamiliar drawings but struggled to locate individual welds. I extracted connected pipe segments, bends and junctions with OpenCV. OCR and a vision-language model then associated labels with the graph. The assistant found every weld and drawing number on our labelled test set.</p>
+              <figure><img loading="lazy" src="assets/weld-2-topology.webp" width="230" height="250" alt="Extracted pipe graph in green over a second isometric drawing."><figcaption>Pipe network extracted from another drawing</figcaption></figure>
+            </div>
+            <div>
+              <h4>Give the 3D model depth cues</h4>
+              <p>Image-to-3D models struggled with line drawings. A local language model turned the graph into geometric constraints for FLUX. I passed the resulting shaded image to TripoSR. The mesh preserves the broad route, with imperfections still visible around bends and fittings.</p>
+              <div class="weld-originals"><figure><img loading="lazy" src="assets/weld-4-intermediate.webp" width="260" height="252" alt="Shaded FLUX input showing a red-brown pipe assembly."><figcaption>FLUX input</figcaption></figure><figure><img loading="lazy" src="assets/weld-5-mesh.webp" width="295" height="125" alt="Three rendered views of the reconstructed pipe mesh."><figcaption>TripoSR output</figcaption></figure></div>
+            </div>
+            <div>
+              <h4>Keep a history for each weld</h4>
+              <p>In the field, workers can use Telegram to mark a joint, attach a photo and record who completed it. Inspectors can retrieve that evidence by weld ID.</p>
+              <figure><img loading="lazy" src="assets/weld-3-telegram.webp" width="680" height="495" alt="Telegram conversation confirming weld IDs on an annotated drawing."><figcaption>Weld positions confirmed in the field agent</figcaption></figure>
+            </div>
+          </div>
+        </details>
+      </article></div></section>
+<section class="deck-scene project-scene" id="interview" data-title="AI Interview" aria-labelledby="interview-title"><div class="page-inner wrap"><article class="research-chapter interview-chapter" id="interview-project" aria-labelledby="interview-title">
+        <div class="research-layout">
+          <div class="research-copy">
+            <p class="research-kicker">INSIGHT Lab · Main developer</p>
+            <h3 id="interview-title">AI <em>Interview.</em></h3>
+            <p class="research-lead">I built a voice questionnaire that spots a missing answer, asks one more question, and turns what people say into a report.</p>
+            <ul class="tech-row" aria-label="Technologies"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Whisper</li><li>Ollama</li><li>OpenAI API</li><li>Docker</li><li>Kubernetes</li></ul>
+        <div class="research-notes">
+          <details>
+            <summary>Watch film <span class="research-note-meta">2:26</span></summary>
+            <video src="assets/ai-interview-promo.mp4" poster="assets/interview-poster.webp" aria-label="AI Interview product walkthrough" controls preload="none" playsinline></video>
+          </details>
+          <details>
+            <summary>Engineering notes</summary>
+            <p>As the main developer during my internship with the INSIGHT Lab at Turku UAS, I took the product from a research demo to a deployable service. Ten years of running a business shaped the questions I asked about cost, staff roles and who gets to keep the data.</p>
+              <h4>Giving the interviewer limits</h4><p>Staff set the purpose and limit for each follow-up. I built the checks that validate and repair the model’s output before the conversation continues.</p>
+              
+              <div class="interview-notes-grid">
+              <div><h4>Organisation workflows</h4><p>Staff manage roles, versioned questionnaires, invitations and QR codes in English or Finnish. Reports export to PDF, Word and JSON.</p>
+                <h4>Recovery and privacy</h4><p>Background jobs use leases, heartbeats and retries to resume after a crash. Retention rules, privacy requests, deletion records, backup and restore support in-house operation.</p>
+                <h4>Local and cloud deployment</h4><p>Teams can install on a Windows or Linux laptop, an HTTPS server or a Kubernetes cluster such as CSC Rahti. They can switch between Whisper and Ollama locally or cloud APIs and keep existing invitation links. English and Finnish manuals cover installation and maintenance.</p></div>
+              <figure><img src="assets/interview-admin.webp" width="1100" height="619" loading="lazy" alt="AI Interview staff screen for creating, publishing and sharing questionnaires."><figcaption>The staff questionnaire editor</figcaption></figure>
+            </div>
+          </details>
+        </div>
+          </div>
+          <figure class="interview-figure" data-interview-demo>
+            <div class="interview-app" data-thread-stage>
+              <header class="interview-app-head"><strong>AI Interview</strong><span>Getting to know your project</span></header>
+              <div class="interview-page">
+                <div data-interview-view><span class="interview-role">Question 2 of 2</span><h4>How much funding did the project use, how many people took part, and how long did it take?</h4></div>
+                <div data-interview-view hidden><span class="interview-role follow-role">Follow-up question</span><h4>And how long did the project take?</h4></div>
+                <div data-interview-view hidden><span class="interview-role">Completed interview</span><h4>Project report</h4></div>
+                <div class="interview-signal"><svg viewBox="0 0 640 48" preserveAspectRatio="none" aria-hidden="true"><path data-scene-line data-interview-line d="M0 24H95C105 24 105 18 115 18S128 32 137 32S149 10 158 10S170 38 181 38S196 15 207 15S219 29 229 29S239 24 250 24H640"/></svg></div>
+                <div class="interview-response" data-interview-answer>
+                  <div class="interview-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></svg></div>
+                  <div><span class="interview-role">Speech transcript</span><p class="interview-quote"><span data-interview-spoken>“We had about 40,000 euros and 12 people.”</span></p></div>
+                </div>
+                <dl class="interview-report" data-interview-report hidden><div><dt>Funding</dt><dd>€40,000</dd></div><div><dt>People</dt><dd>12</dd></div><div><dt>Duration</dt><dd>8 months</dd></div></dl>
+              </div>
+            </div>
+            <figcaption class="research-controls" aria-label="Product walkthrough stages">
+              <button type="button" data-interview-step aria-pressed="true">Answer</button><button type="button" data-interview-step aria-pressed="false">Follow-up</button><button type="button" data-interview-step aria-pressed="false">Report</button><button type="button" class="research-play" data-research-play>Pause</button>
+            </figcaption>
+          </figure>
+        </div>
+      </article></div></section>
+<section class="deck-scene project-scene" id="thesis" data-title="Fly-brain thesis" aria-labelledby="thesis-title"><div class="page-inner wrap"><article class="research-chapter thesis-chapter" id="thesis-project" aria-labelledby="thesis-title">
+        <div class="research-layout">
+          <div class="research-copy">
+            <p class="research-kicker">Bachelor’s thesis · CSC Roihu</p>
+            <h3 id="thesis-title">Can a fly brain <em>steer?</em></h3>
+            <p class="research-lead">I connected a simulated car to a model of a fruit fly’s brain. The camera image goes in, a steering command comes out, and the next frame shows where the car went. On this run it passed eight bends before leaving the road.</p>
+            <ul class="tech-row" aria-label="Technologies"><li>PyTorch</li><li>Reinforcement learning (PPO)</li><li>Unity simulator</li><li>Slurm</li><li>CSC Roihu supercomputer</li></ul>
+        <div class="research-notes"><details><summary>Research notes</summary>        <dl class="thesis-facts">
+          <div><dt>Neurons in the model</dt><dd>176,422</dd></div>
+          <div><dt>Parallel simulators per GPU</dt><dd>32</dd></div>
+          <div><dt>Recorded experiments and jobs</dt><dd>238</dd></div>
+        </dl>
+          <p>Each 160 × 120 camera frame is sampled at 817 positions matching the fly’s visual field. Those samples enter 1,634 visual input cells in a recurrent network built from the fly’s wiring. A learned readout maps 1,314 neural features to a steering command for the next simulator frame.</p><p>For my bachelor’s thesis at Turku UAS, I used PyTorch and PPO to train steering policies on CSC’s Roihu supercomputer, scheduling jobs with Slurm. I compared models on matched road starts to test road following, recovery and stability. In the final comparison neither model completed a normal route, and adding movement feedback slightly reduced progress on every paired road.</p>
+          <a class="text-link" href="https://wycffff.github.io/fly-connectome-driving/#results">Explore the matched-road results</a>
+          <p>The final seconds of the R38 movement-feedback run on road 28 pair each saved Unity camera frame with that instant’s model readings. The blue loop carries samples of the recorded brightness inputs and neural outputs to the signed steering command. The simulator also records when the car leaves the road.</p>
+        </details><a class="text-link" href="https://wycffff.github.io/fly-connectome-driving/?case=case-34&amp;t=193#replays">Full recorded drive</a></div>
+          </div>
+          <figure class="thesis-figure" data-thesis-demo>
+            <div class="thesis-loop" data-thread-stage>
+              <svg class="thesis-diagram" viewBox="0 0 1000 430" aria-hidden="true">
+                <defs><marker id="road-return" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="9" refY="7" orient="auto"><polyline points="3,2 11,7 3,12"/></marker></defs>
+                <g class="thesis-bar"><path class="thesis-tick" d="M570 380V400M710 374V406M850 380V400"/><text x="570" y="426">left</text><text x="710" y="426">0</text><text x="850" y="426">right</text></g>
+                <path class="thesis-line" data-scene-line data-thesis-line marker-end="url(#road-return)" d="M380 146H930Q960 146 960 176V360Q960 390 930 390H220Q190 390 190 360V280"/>
+                <g class="thesis-eye" data-eye></g>
+                <g class="thesis-brain" data-brain></g>
+                <circle class="thesis-marker" data-steer-marker cx="710" cy="390" r="7"/>
+                <circle class="thesis-cursor" data-thesis-cursor cx="380" cy="146" r="4.5"/>
+              </svg>
+              <div class="thesis-screen" data-road-start role="img" aria-label="Recorded 160 by 98 pixel camera view from the simulator as the car approaches and crosses the road edge."><span class="thesis-status" data-road-status>On road</span></div>
+              <span class="thesis-label tl-camera"><b>1</b> Camera <i>160 × 98 px</i></span>
+              <span class="thesis-label tl-eye"><b>2</b> Compound eye <i>817 samples</i></span>
+              <span class="thesis-label tl-brain"><b>3</b> Fly connectome <i>176,422 neurons</i></span>
+              <span class="thesis-label tl-steer"><b>4</b> Steering <strong data-road-command>Right</strong><output data-road-value>+0.20</output></span>
+            </div>
+            <figcaption class="research-controls thesis-controls">
+              <button type="button" class="research-play" data-research-play>Pause</button>
+              <span class="thesis-run">Recorded run · road 28</span>
+              <label for="road-scrub">Replay</label><input id="road-scrub" data-road-scrub aria-label="Replay time in seconds" type="range" min="193" max="203" step="1" value="193"><output for="road-scrub" data-road-clock>193 s</output>
+            </figcaption>
+          </figure>
+        </div>
+      </article></div></section>
+<section class="deck-scene skills-scene" id="skills" data-title="Skills" aria-labelledby="skills-title"><div class="page-inner wrap skills-layout">
+  <div class="scene-copy"><p class="scene-kicker">Skills</p><h2 id="skills-title">What I <em>build.</em></h2>
+    <p class="skills-lead">Four kinds of work I have shipped, and the tools behind each.</p>
+    <figure class="skill-example">
+      <svg viewBox="0 0 600 204" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path class="skill-ink" data-scene-line d="M0 123H102L177 83H225L250 99H314V59L376 96L411 75L478 113H600"/>
+        <path class="skill-light" pathLength="100"/><circle class="skill-cursor" r="4"/>
+      </svg>
+      <figcaption><span class="sample-in">Pipe drawing</span><span class="sample-out">Weld locations</span></figcaption>
+    </figure>
+  </div>
+  <div class="skill-stories">
+<div class="skill-story" data-skill-story="0"><span class="skill-no">01</span><h3>AI applications</h3><p>LLM translation and analysis, agents with tool calling, vision-language models, OCR and computer vision.</p><ul class="stack"><li>OpenAI API</li><li>Ollama</li><li>VLMs</li><li>OpenCV</li><li>PyTorch</li></ul></div>
+<div class="skill-story" data-skill-story="1"><span class="skill-no">02</span><h3>Speech and real-time</h3><p>Streaming speech recognition, translation and speech synthesis, with live updates between app and server.</p><ul class="stack"><li>Speechmatics</li><li>Azure Speech</li><li>Whisper</li><li>WebSocket</li><li>MQTT</li></ul></div>
+<div class="skill-story" data-skill-story="2"><span class="skill-no">03</span><h3>Backend and data</h3><p>REST APIs, data models, background jobs that recover from failures, accounts and payments.</p><ul class="stack"><li>Python</li><li>FastAPI</li><li>Node.js</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
+<div class="skill-story" data-skill-story="3"><span class="skill-no">04</span><h3>Apps and deployment</h3><p>Mobile and web front ends, Docker packaging and cloud deployment, with manuals for the people who run them.</p><ul class="stack"><li>Flutter</li><li>Next.js</li><li>TypeScript</li><li>Docker</li><li>Azure</li></ul></div>
+  </div>
+</div></section>
+  <section class="deck-scene about-scene" id="about" data-title="About" aria-labelledby="about-title">
+    <div class="page-inner wrap about-layout"><div class="scene-copy"><p class="scene-kicker">About me</p><h2 id="about-title">Based in <em>Turku.</em></h2>
+    <p class="about-lead">I ran my own business for ten years. Now I build the AI tools I wish I’d had then.</p>
+    <p class="about-story">I finish my ICT degree at Turku UAS in December 2026. Outside work, I fish and follow TPS as a season-ticket holder.</p><a class="text-link" href="cv.html">Education and experience</a></div>
+    <div class="career-trace"><svg viewBox="0 0 100 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path class="career-guide"/><path class="career-ink" data-scene-line d="M50 0C50 14 29 13 27 25L19 41Q22 48 29 42Q35 50 42 42Q49 50 56 42Q63 50 70 42Q77 49 81 41L71 25H27V71H43V53H58V71H74V44C74 73 52 79 52 100V131Q38 122 20 123V154Q38 154 52 163Q68 153 85 154V123Q68 121 52 131V163C52 190 49 195 49 222H29Q25 222 25 226V252H76V226Q76 222 72 222H49H29Q25 222 25 226V252L17 263Q16 266 21 266H81Q85 266 84 263L76 252H48C48 272 50 275 50 300"/>
+      <path class="career-glow" pathLength="100"/><circle class="career-tip" r="3.4" cx="50" cy="250"/></svg>
+    <ol><li><span>2013</span>Founded a business</li><li><span>2023</span>Began ICT studies in Turku</li><li><span>2026</span>Built applied AI tools at CoRe and INSIGHT Lab</li></ol></div>
+    </div>
+  </section>
+  <section class="deck-scene contact-scene" id="contact" data-title="Contact" aria-labelledby="contact-title">
+    <div class="contact-composition"><p class="scene-kicker">Turku, Finland · Available January 2027</p>
+    <h2 id="contact-title"><span class="sr-only">Let’s talk.</span>
+      <svg class="invite-signature" viewBox="0 0 700 160" aria-hidden="true">
+        <path class="invite-lead" data-scene-line d="M0 101H100Q138 101 153 94"/>
+        <g class="hand-ink" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path data-write d="M153 94C166 88 187 70 195 52 201 37 198 30 190 34 173 41 168 71 158 94 151 113 140 123 127 119 117 115 131 103 145 106 164 108 173 121 191 113 197 110 203 105 208 100"/>
+          <path data-write d="M208 100C218 99 230 90 227 85 222 80 207 94 207 105 207 117 220 119 235 104L255 82 273 48Q259 79 250 102C244 119 254 121 270 105"/>
+          <path class="ink-detail" data-write d="M244 79Q261 77 275 77"/>
+          <path class="ink-detail" data-write d="M284 56Q284 66 275 71"/>
+          <path data-write d="M270 105Q283 95 295 79C299 74 301 78 298 85 293 94 307 105 292 113 283 119 274 113 280 108 287 103 293 118 310 109L320 102"/>
+          <path data-write d="M341 101C355 90 371 66 384 44 380 57 365 86 359 103 351 121 364 121 379 103"/>
+          <path class="ink-detail" data-write d="M350 79Q368 76 386 76"/>
+          <path data-write d="M379 103C390 87 402 80 409 83 417 88 401 111 389 115 376 118 381 96 397 87 404 83 407 82 413 82L402 106C397 119 409 117 422 101"/>
+          <path data-write d="M422 101C445 78 465 44 462 35 459 23 443 42 435 61 424 87 413 115 425 115 433 115 447 100 461 79L482 39Q463 77 448 114C459 96 476 78 487 79 500 82 482 97 463 98 472 98 472 111 480 114 490 119 500 106 510 101"/>
+          <path class="ink-detail" data-write d="M517 112q-2 2-1 3"/>
+        </g>
+        <path class="invite-tail" d="M523 113C540 113 550 100 568 100H700"/>
+        <circle class="invite-tip" r="2.1" cx="153" cy="94"/>
+      </svg>
+    </h2>
+    <p>Have a role in mind? I’d love to hear about it.</p>
+    <a class="contact-email" href="mailto:wycfff@gmail.com">wycfff@gmail.com</a>
+    <div class="contact-links"><a class="text-link" href="https://www.linkedin.com/in/yechuan-wei-78a9b0292/">LinkedIn</a><a class="text-link" href="https://github.com/wycffff">GitHub</a></div></div>
+  </section></main>
+  <footer class="deck-foot wrap"><div class="page-count" aria-live="polite" aria-atomic="true"><span class="page-no">01</span><span class="page-total"> / 08</span><strong>Introduction</strong></div>
+    <nav class="page-rail" aria-label="Portfolio pages">
+<a href="#intro" aria-label="Introduction" title="Introduction"><i></i></a>
+<a href="#silto" aria-label="Silto" title="Silto"><i></i></a>
+<a href="#weld" aria-label="Weld agent" title="Weld agent"><i></i></a>
+<a href="#interview" aria-label="AI Interview" title="AI Interview"><i></i></a>
+<a href="#thesis" aria-label="Fly-brain thesis" title="Fly-brain thesis"><i></i></a>
+<a href="#skills" aria-label="Skills" title="Skills"><i></i></a>
+<a href="#about" aria-label="About" title="About"><i></i></a>
+<a href="#contact" aria-label="Contact" title="Contact"><i></i></a>
+</nav><div class="deck-controls">
+  <button type="button" id="replay-page" aria-label="Replay intro" title="Replay intro" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.5a6.1 6.1 0 1 1-.2 4.7M4.4 3.8v4h4"/></svg><span>Replay intro</span></button>
+  <button type="button" id="motion-toggle" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="pause-icon" d="M6 4v10m6-10v10"/><path class="play-icon" d="m6 3.5 8 5.5-8 5.5z"/></svg></button><button type="button" id="previous-page" aria-label="Previous page" title="Previous page"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m11 4-5 5 5 5"/></svg></button><button type="button" id="next-page" aria-label="Next page" title="Next page"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button></div></footer>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="white-to-clear" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.25 0 0 0 0  0 1.25 0 0 0  0 0 1.25 0 0  -.55 -.55 -.55 0 1.65"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>
+  <svg class="travel-wire" aria-hidden="true" focusable="false"><path/></svg>
 </body></html>

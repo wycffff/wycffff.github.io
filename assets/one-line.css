@@ -1,0 +1,223 @@
+:root {
+  --paper:#fff; --ink:#1d2525; --muted:#505b58; --blue:#284ace; --rule:#d4d8d1;
+  --page-gutter:clamp(23px,6.4vw,112px);
+}
+html {scroll-behavior:auto}
+body {background:var(--paper)}
+.wrap {width:min(1360px,calc(100% - var(--page-gutter)*2));margin-inline:auto}
+a:focus-visible,button:focus-visible,summary:focus-visible {outline:2px solid #5363da; outline-offset:4px}
+.skip {z-index:20}
+.folio-head,.deck-foot {position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between}
+.folio-head {min-height:68px;border-bottom:1px solid var(--rule)}
+.folio-brand {display:inline-flex;align-items:center;gap:.65rem;white-space:nowrap;font-size:1.04rem;letter-spacing:-.036em;font-weight:650}
+.folio-brand svg {width:31px;height:26px;fill:none;stroke:var(--blue);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.folio-head nav {display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.8rem);font-size:.91rem;font-weight:530}
+.folio-head nav a[aria-current],.folio-head nav a:hover {color:var(--blue)}
+.nav-contact {padding:.27rem .86rem;border-radius:20px; border:1px solid #afb6ac}
+.deck-main:focus {outline:0}
+.deck-scene {position:relative; isolation:isolate}
+.page-inner {margin-block:auto}
+.deck-js body {height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.deck-js .deck-main {height:100%; min-height:0; position:relative; overflow:hidden}
+.deck-js .deck-scene {position:absolute;inset:0;display:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding-block:clamp(10px,2.2vh,28px)}
+.deck-js .deck-scene[data-active],.deck-js .deck-scene[data-leaving] {display:flex;flex-direction:column}
+.deck-js .deck-scene[data-leaving] {pointer-events:none}
+.deck-js .intro-scene,.deck-js .contact-scene {padding:0}
+.deck-scene[aria-hidden="true"] {pointer-events:none}
+.folio-head,.deck-foot,.deck-main {transition:background-color .36s,color .36s}
+.button {min-height:43px; padding:.55rem 1.28rem; border-radius:99px}
+.intro-composition,.contact-composition {margin:auto; width:100%; text-align:center; position:relative}
+.intro-role,.scene-kicker {font:500 .8rem/1.45 var(--mono); color:#52605b; letter-spacing:.03em}
+.intro-role {margin:0 0 clamp(1.4rem,3vh,2.6rem)}
+.intro-role i {font-style:normal;padding-inline:.57em;color:#80908e}
+.intro-scene h1 {display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:.22em;margin:0;padding:0 .2em;color:var(--ink);font:400 clamp(4.5rem,8.35vw,9rem)/1.07 var(--serif);letter-spacing:-.054em}
+.intro-hello,.intro-name {display:inline;margin:0;font:inherit;white-space:nowrap}
+.intro-scene h1 .intro-name {color:var(--blue);font-style:italic}
+.intro-signal {margin:clamp(.45rem,1.4vh,1.2rem) auto .35rem;width:100%;height:clamp(72px,13vh,128px)}
+.intro-signal svg {display:block;width:100%;height:100%;overflow:visible}
+.intro-signal path,.skill-map path,.career-trace path,.contact-composition svg path,.travel-wire path {vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.intro-water {stroke-width:2.4}
+.voice-echo {stroke-width:1.25;opacity:.5}
+.voice-echo:nth-child(2) {opacity:.4}
+.voice-echo:nth-child(3) {opacity:.28}
+.intro-message {font-size:clamp(1.03rem,1.5vw,1.34rem);letter-spacing:-.023em;line-height:1.5;color:#48534f;padding-inline:1.4rem}
+.intro-actions {display:flex;justify-content:center;align-items:center;gap:1.35rem;margin-top:clamp(1rem,2.8vh,1.9rem)}
+.intro-actions .text-link {font-size:.92rem}
+/* The first paint is white. Text and navigation enter after the spoken beat. */
+.folio-head,.deck-foot,.intro-role,.intro-scene h1,.intro-message,.intro-actions {transition:opacity .55s ease, transform .55s cubic-bezier(.2,.7,.25,1), color .35s}
+[data-opening="blank"] .intro-signal {visibility:hidden}
+[data-opening="blank"] :is(.folio-head,.deck-foot,.intro-role,.intro-scene h1,.intro-message,.intro-actions) {transition:none}
+[data-opening="blank"] :is(.folio-head,.deck-foot,.intro-role,.intro-scene h1,.intro-message,.intro-actions),
+[data-opening="voice"] :is(.folio-head,.deck-foot,.intro-role,.intro-scene h1,.intro-message,.intro-actions),
+[data-opening="greeting"] :is(.folio-head,.deck-foot,.intro-role,.intro-message,.intro-actions) {opacity:0;pointer-events:none}
+[data-opening="blank"] .intro-scene h1,[data-opening="voice"] .intro-scene h1 {transform:translateY(.085em)}
+[data-opening="blank"] .intro-message,[data-opening="voice"] .intro-message,[data-opening="greeting"] .intro-message {transform:translateY(5px)}
+.deck-foot {min-height:66px;border-top:1px solid var(--rule);gap:1rem}
+.page-count {font:500 .8rem/1.3 var(--mono);min-width:min(26%,14rem);white-space:nowrap}
+.page-count .page-no {color:var(--blue)}
+.page-count .page-total {color:#73807b}
+.page-count strong {font:550 .88rem var(--sans); margin-left:.9rem}
+.page-rail {display:flex;align-items:center;gap:3px}
+.page-rail a {width:24px;height:36px;display:grid;align-items:center;padding:0 2px}
+.page-rail i {height:2px;background:#c7cfc9;transition:background .25s,transform .25s}
+.page-rail [aria-current] i,.page-rail a:hover i {background:var(--blue);transform:scaleY(2)}
+.deck-controls {min-width:min(26%,14rem);display:flex;align-items:center;justify-content:flex-end;gap:.45rem}
+.deck-controls button {width:35px;height:35px;display:grid;place-items:center;color:var(--ink);border:1px solid var(--rule);background:transparent;border-radius:50%;cursor:pointer;padding:0}
+.deck-controls button:hover:enabled {border-color:var(--blue);color:var(--blue)}
+.deck-controls button:disabled {opacity:.3;cursor:default}
+.deck-controls button svg {width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.deck-controls #motion-toggle {border:0;margin-right:.45rem;color:var(--muted)}
+.deck-controls #replay-page {width:auto;display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;border:0;border-radius:4px;padding-inline:.15rem;font:500 .77rem var(--sans);color:inherit}
+.deck-controls #replay-page[hidden] {display:none}
+[data-motion="paused"] .pause-icon,.play-icon {display:none}
+[data-motion="paused"] .play-icon {display:block}
+.deck-controls [hidden] {display:none}
+.travel-wire {position:fixed;inset:0;z-index:6;width:100%;height:100%;pointer-events:none;display:none;overflow:visible}
+.travel-wire.is-visible {display:block}
+.travel-wire path {stroke:#5a7ace;stroke-width:2}
+.deck-scene.wire-transfer [data-scene-line],.deck-scene.wire-transfer .voice-echo,.deck-scene.wire-transfer :is(.invite-tip,.skill-light,.skill-cursor,.career-tip),.deck-scene.wire-transfer .si-water path,.deck-scene.wire-transfer .weld-line,.deck-scene.wire-transfer [data-research-pulse],.deck-scene.wire-transfer [data-research-line],.deck-scene.wire-transfer [data-research-base] {opacity:0!important}
+
+.skills-layout,.about-layout {display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:clamp(2rem,7vw,8rem);align-items:center}
+.scene-copy>h2,.contact-composition h2 {font:400 clamp(4.4rem,7.2vw,7.3rem)/.98 var(--serif);letter-spacing:-.055em;margin:.55rem 0 1.6rem}
+.scene-copy h2 em {color:var(--blue)}
+.skill-stories {min-height:12.3rem}
+.skill-story h3 {font:600 1.22rem/1.3 var(--sans);letter-spacing:-.025em;margin:0 0 .45rem}
+.skill-story p,.about-story {font-size:1rem;line-height:1.6;color:var(--muted);max-width:45ch}
+.skill-story .stack {margin:.8rem 0 0}
+.skill-map {min-width:0;align-self:center}
+.skill-choices {display:flex;align-items:center;justify-content:space-between;gap:.45rem;border-bottom:1px solid var(--rule)}
+.skill-node {border:0;border-bottom:2px solid transparent;color:var(--muted);background:none;padding:.62rem .12rem;margin:0 0 -1px;cursor:pointer;font:550 .9rem var(--sans)}
+.skill-node[aria-pressed="true"],.skill-node:hover {color:var(--blue);border-color:var(--blue)}
+.skill-example {margin:0}
+.skill-example svg {width:100%;height:auto;max-height:30vh;display:block;color:var(--blue);overflow:visible}
+.skill-example path {fill:none;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.skill-ink {stroke:#8da6c9}
+.skill-light {stroke:var(--blue);stroke-dasharray:11 100;stroke-dashoffset:11}
+.skill-cursor {fill:var(--blue);stroke:var(--paper);stroke-width:1.25}
+.skill-example figcaption {border-top:1px solid #e1e4e0;padding-top:.7rem;display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font:500 .8rem/1.35 var(--mono)}
+.skill-example .sample-out {color:var(--blue);text-align:right}
+.about-layout {grid-template-columns:1.05fr .95fr}
+.about-lead {font:400 clamp(1.4rem,2vw,2rem)/1.22 var(--serif);letter-spacing:-.018em;max-width:30ch}
+.about-story {margin:.9rem 0}
+.career-trace {position:relative;height:clamp(220px,32vh,350px);width:min(100%,520px);margin:auto}
+.career-trace svg {position:absolute;inset:0 auto 0 0;width:18%;height:100%;overflow:visible}
+.career-trace path {fill:none;stroke-linecap:round;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.career-guide {stroke:#8197a4;opacity:.3}
+.career-ink {stroke:#6585d8}
+.career-glow {stroke:#304fd6;stroke-dasharray:7 100;stroke-dashoffset:7}
+.career-tip {fill:#3455ba;stroke:white;stroke-width:1.25}
+.career-trace ol {position:absolute;inset:0 0 0 22%;list-style:none;padding:0;margin:0;display:grid;grid-template-rows:repeat(3,1fr)}
+.career-trace li {align-self:center;font:400 clamp(1.25rem,2.2vw,2.2rem)/1.1 var(--serif);letter-spacing:-.023em}
+.career-trace li span {display:block;font:.81rem/1.6 var(--mono);letter-spacing:.01em;color:var(--muted);margin-bottom:.2rem;transition:color .4s}
+.career-trace li[data-lit] span {color:var(--blue)}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.contact-scene {background:#162e58;color:white}
+.contact-composition h2 {margin:clamp(.6rem,2.5vh,2.2rem) 0 .25rem;line-height:1;overflow:clip}
+.contact-composition .scene-kicker {color:#b6cadd}
+.contact-composition>p:not(.scene-kicker) {font-size:clamp(1rem,1.35vw,1.22rem);margin:.65rem auto 1.1rem;color:#deebf6}
+.invite-signature {display:block;width:min(1100px,96%);height:auto;max-height:35vh;overflow:visible;margin:auto}
+.contact-composition .invite-signature path {vector-effect:none}
+.invite-lead,.invite-tail {fill:none;stroke:#9dbbd7;stroke-width:1.04}
+.hand-ink path {fill:none;stroke:#f6faf8;stroke-width:2.45}
+.hand-ink .ink-detail {stroke-width:2}
+.invite-tip {fill:#e2fff9}
+.contact-email {display:inline-block;font:400 clamp(1.65rem,3.2vw,3rem)/1.14 var(--serif);letter-spacing:-.025em;text-decoration:underline;text-decoration-color:#8eaac280;text-decoration-thickness:1px;text-underline-offset:.18em}
+.contact-links {margin-top:1.25rem;justify-content:center;flex-direction:row}
+.contact-links a,.contact-email {color:white}
+.contact-links a {text-decoration-color:#b4cde1}
+:root[data-page="contact"] body {background:#162e58}
+:root[data-page="contact"] :is(.folio-head,.deck-foot) {color:#f2f6fd;border-color:#536684}
+:root[data-page="contact"] :is(.page-count .page-no,.page-count .page-total,.folio-brand svg,.deck-controls button,.folio-head nav a[aria-current],.folio-head nav a:hover,.deck-controls #motion-toggle) {color:#c8e1ff;stroke:currentColor}
+:root[data-page="contact"] .folio-brand svg {stroke:#bddee6}
+:root[data-page="contact"] .deck-controls button {border-color:#64738d}
+:root[data-page="contact"] .page-rail i {background:#536785}
+:root[data-page="contact"] .page-rail [aria-current] i {background:#d7e6ff}
+:root[data-page="contact"] .nav-contact {border-color:#9aabc0}
+body {transition:background-color .45s}
+.scene-dialog {border:1px solid var(--rule);border-radius:8px;color:var(--ink);background:var(--paper);padding:0;width:min(760px,calc(100% - 32px));max-height:85dvh;box-shadow:0 20px 85px #152b462b;overscroll-behavior:contain}
+.scene-dialog::backdrop {background:#111c3073}
+.dialog-bar {display:flex;align-items:center;justify-content:space-between;gap:1rem;position:sticky;top:0;padding:1rem 1.35rem;border-bottom:1px solid var(--rule);background:var(--paper);z-index:1}
+.dialog-bar strong {font:600 1rem/1.3 var(--sans)}
+.dialog-bar button {min-height:35px;padding:.2rem .85rem;border:1px solid var(--rule);border-radius:100px;background:white;color:var(--ink);cursor:pointer}
+.dialog-content {padding:1.1rem 1.35rem 1.5rem;line-height:1.55}
+.dialog-content p,.dialog-content dd {color:var(--muted);font-size:1rem}
+.dialog-content h4,.dialog-content dt {font-size:1rem;font-weight:650;margin:1rem 0 .25rem}
+.dialog-content dd,.dialog-content dl,.dialog-content h4:first-child {margin:0}
+.dialog-content p + p {margin-top:.65rem}
+.dialog-content :is(img,video) {max-width:100%;height:auto}
+.dialog-content video {display:block;width:100%}
+.dialog-content figure {margin:.8rem 0}
+.dialog-content figcaption {font-size:.85rem;color:var(--muted)}
+.dialog-content .weld-note-grid,.dialog-content .interview-notes-grid {display:grid;gap:1.25rem}
+.dialog-content .weld-originals {display:flex; gap:1rem}
+.dialog-content .weld-originals figure {flex:1}
+html:not(.deck-js) .deck-scene {padding-block:3rem}
+html:not(.deck-js) .deck-foot,html:not(.deck-js) .skill-map button {display:none}
+[hidden] {display:none!important}
+@media (max-width:760px) {
+  :root {--page-gutter:22px}
+  .folio-head {min-height:56px}
+  .deck-foot {min-height:53px;gap:.45rem}
+  .folio-head nav {gap:.95rem;font-size:.84rem}
+  .intro-scene h1 {font-size:clamp(3.7rem,9vw,5.6rem)}
+  .intro-signal {height:clamp(70px,12vh,112px);width:100%;margin-block:1.2rem .5rem}
+  .page-rail {gap:0}
+  .page-rail a {width:17px}
+  .page-count,.deck-controls {min-width:0}
+  .skills-layout,.about-layout {grid-template-columns:1fr;gap:1.1rem}
+  .scene-copy>h2 {font-size:clamp(3.35rem,11vw,5.5rem);margin:.35rem 0 .9rem}
+  .skill-stories {min-height:8.6rem}
+  .skill-map {width:min(100%,520px);justify-self:center}
+  .skill-node {font-size:.84rem}
+  .career-trace {height:clamp(160px,24vh,240px)}
+  .about-lead {max-width:38ch}
+  .about-story {margin:.55rem 0}
+}
+@media (max-width:530px) {
+  :root {--page-gutter:18px}
+  .folio-head nav {gap:.72rem;font-size:.81rem}
+  .folio-head .nav-cv {display:none}
+  .folio-brand {gap:.38rem;font-size:.94rem}
+  .folio-brand svg {width:24px}
+  .nav-contact {padding:.16rem .55rem}
+  .page-rail {display:none}
+  .deck-controls #replay-page {width:31px;justify-content:center}
+  .deck-controls #replay-page span {display:none}
+  .page-count strong {margin-left:.5rem}
+  .intro-role {font-size:.74rem;margin-bottom:1.8rem}
+  .intro-message {font-size:1rem}
+  .wide-break {display:none}
+  .contact-composition>p {padding-inline:1rem}
+  .intro-scene h1 {display:block;font-size:clamp(3.85rem,13.8vw,5.15rem)}
+  .intro-hello {display:block;font-size:.61em;line-height:1.15;letter-spacing:-.045em;margin-bottom:.12em}
+  .intro-scene h1 .intro-name {display:block}
+  .invite-signature {width:116%;margin-left:-8%;max-height:30vh}
+  .skill-example svg {max-height:19vh}
+}
+@media (max-width:530px) and (max-height:650px) {
+  .deck-js .deck-scene {padding-block:7px}
+  .deck-js .intro-scene,.deck-js .contact-scene {padding:0}
+  .skills-layout {gap:.6rem}
+  .skill-stories {min-height:0}
+  .skill-example svg {max-height:15vh}
+  .about-layout {gap:.6rem}
+  .about-layout .scene-copy h2 {font-size:2.9rem;margin:.18rem 0 .45rem}
+  .about-lead {font-size:1.32rem}
+  .about-story {font-size:.91rem;line-height:1.4;margin:.4rem 0}
+  .career-trace {height:130px}
+  .career-trace li {font-size:1.04rem;line-height:1.08}
+  .career-trace li span {font-size:.73rem;margin-bottom:0}
+}
+@media (max-width:365px) {
+  :root {--page-gutter:14px}
+  .folio-head nav {gap:.5rem}
+  .folio-brand svg {display:none}
+}
+@media (max-height:620px) and (min-width:761px) {
+  .folio-head {min-height:49px}.deck-foot {min-height:47px}
+  .intro-scene h1 {font-size:clamp(4rem,7.8vw,6.4rem)} .intro-role {margin-bottom:.75rem}
+  .intro-signal {height:57px;margin:0}.intro-actions {margin-top:.65rem}
+}
+@media (prefers-reduced-motion:reduce) {*,*::before,*::after {animation-duration:0s!important;transition-duration:0s!important}}
+:root[data-motion="paused"] *, :root[data-motion="paused"] *::before,:root[data-motion="paused"] *::after {animation-duration:0s!important;transition-duration:0s!important}
+

@@ -1,0 +1,209 @@
+.weld-chapter {
+  --weld-ink: var(--blue, #245eef);
+  padding-block: .4rem;
+}
+.weld-chapter .weld-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.2rem);
+}
+.weld-chapter .weld-kicker {
+  font: 500 .81rem/1.5 var(--mono);
+  color: var(--muted);
+}
+.weld-chapter h3 {
+  margin: .65rem 0 1.1rem;
+  font: 400 clamp(2.85rem, 5.1vw, 5.7rem)/.97 var(--serif);
+  letter-spacing: -.045em;
+}
+.weld-chapter h3 em { color: var(--weld-ink) }
+.weld-chapter .weld-copy > p:not(.weld-kicker) { max-width: 47ch }
+.weld-chapter .weld-copy > p + p { margin-top: .75rem }
+.weld-chapter .weld-mobile-summary { display: none }
+.weld-chapter .weld-copy > p:not(.weld-lede):not(.weld-kicker) { color: var(--muted) }
+.weld-chapter .weld-lede {
+  font: 400 clamp(1.43rem, 2.15vw, 2.15rem)/1.16 var(--serif);
+  letter-spacing: -.017em;
+}
+.weld-chapter .weld-tools { margin-block: 1.15rem }
+.weld-chapter .weld-workbench {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  width: 100%;
+  max-width: clamp(21rem, calc(166.666svh - 520px), 38rem);
+  justify-self: center;
+}
+.weld-chapter .weld-worktop {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: 0;
+}
+.weld-chapter .weld-play {
+  padding: .25rem .25rem;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--weld-ink);
+  font: 500 .8rem/1.3 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: .21em;
+  cursor: pointer;
+}
+.weld-chapter .weld-paper {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  background: transparent;
+}
+.weld-chapter .weld-instrument { display: block; width: 100%; height: 100% }
+.weld-chapter .weld-draft {
+  mix-blend-mode: multiply;
+  opacity: .94;
+  transition: opacity .7s ease;
+}
+.weld-chapter .weld-flux-object, .weld-chapter .weld-mesh-object {
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+.weld-chapter .weld-flux-proof { opacity: .13 }
+.weld-chapter [data-step="1"] .weld-draft { opacity: .33 }
+.weld-chapter [data-step="2"] .weld-draft, .weld-chapter [data-step="3"] .weld-draft { opacity: 0 }
+.weld-chapter [data-step="2"] .weld-flux-object,
+.weld-chapter [data-step="3"] .weld-mesh-object { opacity: 1 }
+.weld-chapter .weld-line, .weld-chapter .weld-memory, .weld-chapter .weld-dimension {
+  fill: none;
+  stroke: var(--weld-ink);
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.weld-chapter .weld-memory { opacity: .32; stroke-width: 1.05 }
+.weld-chapter [data-step="1"] .weld-memory { opacity: .53 }
+.weld-chapter .weld-dimension { opacity: .72; stroke-width: .8 }
+.weld-chapter .weld-value { fill: #203baa; font: 600 14px var(--mono); paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 4px }
+.weld-chapter .weld-joints circle, .weld-chapter .weld-tip { fill: var(--weld-ink); stroke: var(--paper); stroke-width: 1.3 }
+.weld-chapter .weld-bloom { fill: var(--weld-ink); opacity: .13 }
+.weld-chapter .weld-rulers, .weld-chapter .weld-joints { pointer-events: none }
+.weld-chapter .weld-flux-object, .weld-chapter .weld-mesh-object { pointer-events: none }
+.weld-chapter [data-step="2"] .weld-line, .weld-chapter [data-step="3"] .weld-line { stroke-width: 1.7 }
+.wire-transfer .weld-chapter .weld-probe, .wire-transfer .weld-chapter .weld-memory { opacity: 0 }
+.weld-chapter .weld-panel {
+  padding: .45rem 0 .1rem;
+  display: grid;
+  gap: .65rem;
+}
+.weld-chapter .weld-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem }
+.weld-chapter .weld-steps button {
+  border: 0;
+  border-top: 2px solid #cdd4db;
+  padding: .52rem .1rem;
+  color: #526170;
+  background: transparent;
+  text-align: left;
+  font: 550 .84rem/1.35 var(--sans);
+  cursor: pointer;
+}
+.weld-chapter .weld-steps button[aria-pressed="true"] { border-color: var(--weld-ink); color: var(--weld-ink) }
+.weld-chapter button:focus-visible { outline: 2px solid var(--weld-ink); outline-offset: 3px }
+.weld-chapter .weld-caption { min-height: 3em; margin: 0; font: 400 .98rem/1.45 var(--sans); color: #374c5f }
+.weld-chapter .weld-rotation { display: flex; align-items: center; gap: .8rem; color: #374c5f; font: 500 .84rem var(--sans) }
+.weld-chapter .weld-rotation input { width: min(45%, 180px); accent-color: var(--weld-ink); cursor: ew-resize }
+.weld-chapter [hidden] { display: none !important }
+.weld-chapter .weld-notes { margin-top: .4rem }
+.weld-chapter .weld-notes summary { min-height: 44px }
+.weld-chapter .weld-note-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3.2rem);
+  padding: 1rem 0;
+}
+.weld-chapter .weld-note-grid h4 { margin: 0; font: 400 1.6rem/1.15 var(--serif) }
+.weld-chapter .weld-note-grid p { margin: .45rem 0 1rem; padding: 0 }
+.weld-chapter .weld-note-grid figure img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 160px;
+  object-fit: contain;
+  border: 1px solid var(--rule);
+}
+.weld-chapter .weld-note-grid figcaption { margin-top: .35rem; font-size: .82rem; color: var(--muted) }
+.weld-chapter .weld-originals { display: grid; grid-template-columns: 1fr 1.2fr; gap: .6rem }
+html[data-motion="paused"] .weld-instrument * { transition: none }
+@media (prefers-reduced-motion: reduce) {
+  .weld-chapter .weld-instrument * { transition: none }
+}
+@media (max-width: 760px) {
+  .weld-chapter .weld-layout { grid-template-columns: 1fr; gap: .75rem }
+  .weld-chapter .weld-copy > p:not(.weld-kicker) { max-width: 60ch }
+  .weld-chapter .weld-copy .weld-lede, .weld-chapter .weld-copy .weld-overview,
+  .weld-chapter .weld-title-long { display: none }
+  .weld-chapter .weld-copy .weld-mobile-summary { display: block; margin-top: .35rem; line-height: 1.38 }
+  .weld-chapter h3 { font-size: clamp(2.4rem, 7.9vw, 3.6rem); margin: .2rem 0 }
+  .weld-chapter .weld-workbench { max-width: min(100%, 33rem) }
+  .weld-chapter .weld-value { font-size: 21px }
+  .weld-chapter .weld-panel { gap: .2rem }
+  .weld-chapter .weld-notes { margin-top: .12rem }
+  .weld-chapter .weld-note-grid { grid-template-columns: 1fr }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .weld-chapter .weld-workbench { max-width: min(100%, clamp(16rem, calc(166.666svh - 700px), 33rem)) }
+  .weld-chapter .weld-worktop, .weld-chapter .weld-play { padding-block: .16rem }
+  .weld-chapter .weld-layout { gap: .45rem }
+  .weld-chapter .weld-panel { padding-top: .2rem }
+  .weld-chapter .weld-notes summary { min-height: 36px }
+}
+@media (max-width: 420px) {
+  .weld-chapter .weld-steps button { font-size: .8rem }
+}
+@media (min-width: 761px) and (max-height: 745px) {
+  .weld-chapter .weld-workbench { max-width: clamp(17rem, calc(166.666svh - 730px), 37rem) }
+}
+@media (max-width: 440px) and (max-height: 700px) {
+  .weld-chapter { padding: 0 }
+  .weld-chapter .weld-layout { gap: .25rem }
+  .weld-chapter .weld-copy .weld-mobile-summary { margin-top: .15rem; line-height: 1.28 }
+  .weld-chapter .weld-workbench { max-width: 100%; position: relative }
+  .weld-chapter .weld-worktop {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    top: 0;
+    padding: 0;
+    border: 0;
+  }
+  .weld-chapter .weld-worktop > span { display: none }
+  .weld-chapter .weld-play {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 0;
+  }
+  .weld-chapter .weld-play::before {
+    content: "";
+    border-block: 5px solid transparent;
+    border-left: 8px solid currentColor;
+  }
+  .weld-chapter .weld-play[data-playing="true"]::before {
+    width: 8px;
+    height: 11px;
+    border: 0;
+    border-inline: 3px solid currentColor;
+  }
+  .weld-chapter .weld-paper { width: min(100%, 16rem); margin-inline: auto }
+  .weld-chapter .weld-steps { gap: .2rem }
+  .weld-chapter .weld-steps button { min-height: 39px; padding: .3rem 0; white-space: nowrap }
+  .weld-chapter .weld-panel { gap: .05rem; padding: 0 }
+  .weld-chapter .weld-caption { min-height: 0; font-size: .92rem; line-height: 1.29 }
+  .weld-chapter .weld-rotation { min-height: 28px }
+  .weld-chapter .weld-notes { margin-top: 0 }
+  .weld-chapter .weld-notes summary { min-height: 34px }
+}
