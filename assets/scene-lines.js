@@ -1,6 +1,7 @@
 // Each drawing stays in its own coordinate system. The page controller samples
 // the visible stroke to hand it over to the next scene in screen coordinates.
 (() => {
+  const T = text => (window.T || (s => s))(text);
   'use strict';
   const root = document.documentElement;
   const tau = Math.PI * 2;
@@ -21,13 +22,24 @@
   const voiceSvg = document.querySelector('.intro-signal svg');
   const strands = [[.79, 1.9, 1.18], [1.12, 3.6, .86], [.6, 5.1, 1.42], [1, 0, 1]];
   // The line says each word: a burst of voice, then the word surfaces above it.
-  const words = [...document.querySelectorAll('.intro-scene .w')];
-  const spoken = [
+  let words = [...document.querySelectorAll('.intro-scene .w')];
+  const schedule = [
     {at: 1.02, len: .18, gain: .8}, {at: 1.3, len: .2, gain: .9},
     {at: 1.68, len: .2, gain: 1.05}, {at: 1.98, len: .42, gain: 1.25, syllables: 2},
     {at: 2.74, len: .12, gain: .55}, {at: 2.9, len: .12, gain: .55}, {at: 3.06, len: .14, gain: .6},
     {at: 3.22, len: .12, gain: .55}, {at: 3.42, len: .4, gain: 1.15, syllables: 2}
-  ].slice(0, words.length);
+  ];
+  // A shorter sentence keeps the opening beats and the long final name.
+  const fitSpeech = () => words.length >= schedule.length ? schedule.slice() : [...schedule.slice(0, words.length - 1), schedule.at(-1)];
+  let spoken = fitSpeech();
+  document.addEventListener('portfolio:lang', () => {
+    words = [...document.querySelectorAll('.intro-scene .w')];
+    spoken = fitSpeech();
+    if (!opening) words.forEach(w => w.setAttribute('data-said', ''));
+    const i = selected;
+    document.querySelector('.sample-in').textContent = T(examples[i].input);
+    document.querySelector('.sample-out').textContent = T(examples[i].output);
+  });
   const lineStart = .35, lineDrawn = .62, speechEnd = 3.95, openingEnd = 4.05;
   let focus = .5, focusTarget = .5;
   function wordCenter(word) {
@@ -136,8 +148,8 @@
     previousModel = currentModel;
     selected = i;
     switchedAt = elapsed;
-    document.querySelector('.sample-in').textContent = examples[i].input;
-    document.querySelector('.sample-out').textContent = examples[i].output;
+    document.querySelector('.sample-in').textContent = T(examples[i].input);
+    document.querySelector('.sample-out').textContent = T(examples[i].output);
     stories.forEach((story, k) => story.toggleAttribute('data-active', i === k));
     skills(elapsed);
   }

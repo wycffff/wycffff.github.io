@@ -1,4 +1,5 @@
 (() => {
+  const T = text => (window.T || (s => s))(text);
   const film = document.querySelector('.silto-chapter .si-film');
   if (!film) return;
   const scene = film.closest('.deck-scene');
@@ -70,7 +71,7 @@
 
   function label() {
     const action = still() ? 'Next view' : manuallyPaused || autoplayBlocked ? 'Play' : 'Pause';
-    button.textContent = action;
+    button.textContent = T(action);
     button.setAttribute('aria-label', still() ? 'Show the next still from the Silto recording' : action + ' Silto recording');
   }
 
@@ -116,6 +117,7 @@
   if (scene) new MutationObserver(sync).observe(scene, { attributes: true, attributeFilter: ['data-active'] });
   document.addEventListener('visibilitychange', sync);
   document.addEventListener('portfolio:motion', sync);
+  document.addEventListener('portfolio:lang', label);
   motion.addEventListener('change', sync);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {

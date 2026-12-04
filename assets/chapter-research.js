@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const T = text => (window.T || (s => s))(text);
   const reduces = matchMedia('(prefers-reduced-motion: reduce)');
 
   function playback(figure, draw) {
@@ -19,9 +20,9 @@
     }
     function sync() {
       button.disabled = reduced();
-      button.textContent = paused ? 'Play' : 'Pause';
+      button.textContent = T(paused ? 'Play' : 'Pause');
       button.toggleAttribute('data-paused', paused);
-      button.setAttribute('aria-label',(paused ? 'Play' : 'Pause') + ' the ' + (figure.hasAttribute('data-interview-demo') ? 'interview walkthrough' : 'recorded drive'));
+      button.setAttribute('aria-label',T(paused ? 'Play' : 'Pause'));
       if (request) cancelAnimationFrame(request);
       request = 0; last = 0;
       if (!blocked()) request = requestAnimationFrame(frame);
@@ -32,6 +33,7 @@
     observer.observe(figure);
     document.addEventListener('visibilitychange', sync);
     document.addEventListener('portfolio:motion', sync);
+    document.addEventListener('portfolio:lang', sync);
     document.addEventListener('toggle', e => {if (e.target.matches('dialog')) sync()}, true);
     document.addEventListener('close', e => {if (e.target.matches('dialog')) sync()}, true);
     reduces.addEventListener('change', sync);
@@ -51,18 +53,19 @@
     const spoken = figure.querySelector('[data-interview-spoken]');
     const answer = figure.querySelector('[data-interview-answer]');
     const report = figure.querySelector('[data-interview-report]');
-    const sentences = ['“We had about 40,000 euros and 12 people.”', '“Eight months.”'];
+    const sentences = () => ['“We had about 40,000 euros and 12 people.”', '“Eight months.”'].map(T);
     const duration = 5000;
     let active = -1;
     let words = [];
     let lastCount = -1;
+    document.addEventListener('portfolio:lang', () => {active = -1});
     function enter(index) {
       views.forEach((v, i) => {v.hidden = index !== i});
       steps.forEach((s, i) => s.setAttribute('aria-pressed',String(index === i)));
       answer.hidden = index === 2;
       report.hidden = index !== 2;
       if (index !== 2) {
-        words = sentences[index].split(' ').map((word,i) => {
+        words = sentences()[index].split(' ').map((word,i) => {
           const span = document.createElement('span');
           span.textContent = (i ? ' ' : '') + word;
           return span;
@@ -184,8 +187,8 @@
       camera.style.backgroundPositionX = (index / 10 * 100) + '%';
       camera.toggleAttribute('data-offroad', !row.onRoad);
       figure.toggleAttribute('data-offroad', !row.onRoad);
-      status.textContent = row.onRoad ? 'On road' : 'Off road';
-      command.textContent = row.steering >= 0 ? 'Right' : 'Left';
+      status.textContent = T(row.onRoad ? 'On road' : 'Off road');
+      command.textContent = T(row.steering >= 0 ? 'Right' : 'Left');
       value.value = (row.steering >= 0 ? '+' : '−') + Math.abs(row.steering).toFixed(2);
       slider.value = second;
       clock.value = second + ' s';

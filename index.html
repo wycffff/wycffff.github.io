@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="assets/chapter-research.css">
   <link rel="stylesheet" href="assets/one-line.css">
   <link rel="stylesheet" href="assets/night.css">
+  <script src="assets/i18n.js" defer></script>
   <script src="assets/scene-lines.js" defer></script>
   <script src="assets/portfolio-line.js" defer></script>
   <script src="assets/chapter-silto.js" defer></script>
@@ -34,57 +35,63 @@
   <script src="assets/chapter-research.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to current page</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to current page</a>
   <header class="folio-head wrap">
     <a class="folio-brand" href="#intro" aria-label="Wei Yechuan, introduction"><svg viewBox="0 0 42 30" aria-hidden="true"><path d="M1 15h7c3 0 3-9 5-9s2 18 5 18S21 2 24 2s2 19 5 19 3-6 6-6h6"/></svg>Wei Yechuan</a>
-    <nav aria-label="Main navigation"><a href="#silto" data-nav="work">Work</a><a href="#skills" data-nav="skills">Skills</a><a href="#about" data-nav="about">About</a><a href="cv.html" class="nav-cv">Résumé</a><a class="nav-contact" href="#contact" data-nav="contact">Contact</a></nav>
+    <nav aria-label="Main navigation"><a href="#silto" data-nav="work" data-i18n="nav.work">Work</a><a href="#skills" data-nav="skills" data-i18n="nav.skills">Skills</a><a href="#about" data-nav="about" data-i18n="nav.about">About</a><a href="cv.html" class="nav-cv" data-i18n="nav.cv">Résumé</a><a class="nav-contact" href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a></nav>
+    <div class="lang-switch" role="group" aria-label="Language / Kieli"><button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button><button type="button" data-lang="fi" aria-pressed="false" lang="fi" title="Suomeksi">FI</button></div>
   </header>
   <main class="deck-main" id="main" tabindex="-1">
     <section class="deck-scene intro-scene" id="intro" data-title="Introduction" data-active aria-labelledby="name">
       <div class="intro-composition">
-        <p class="intro-role">Software developer <i>/</i> Applied AI</p>
-        <h1 id="name"><span class="intro-hello"><span class="w">Hi,</span> <span class="w">I’m</span></span> <em class="intro-name"><span class="w">Wei</span> <span class="w">Yechuan.</span></em></h1>
-        <p class="intro-alias"><span class="w">You</span> <span class="w">can</span> <span class="w">call</span> <span class="w">me</span> <em class="w">Wille.</em></p>
+        <p class="intro-role" data-i18n="intro.role">Software developer <i>/</i> Applied AI</p>
+        <h1 id="name" data-i18n="intro.name"><span class="intro-hello"><span class="w">Hi,</span> <span class="w">I’m</span></span> <em class="intro-name"><span class="w">Wei</span> <span class="w">Yechuan.</span></em></h1>
+        <p class="intro-alias" data-i18n="intro.alias"><span class="w">You</span> <span class="w">can</span> <span class="w">call</span> <span class="w">me</span> <em class="w">Wille.</em></p>
         <div class="intro-signal" aria-hidden="true"><svg viewBox="0 0 1200 140" preserveAspectRatio="none">
           <defs><linearGradient id="water-tone"><stop stop-color="#7ac6bf" stop-opacity=".2"/><stop offset=".18" stop-color="#6ac2c0"/><stop offset=".47" stop-color="#477fd4"/><stop offset=".75" stop-color="#9089df"/><stop offset="1" stop-color="#a697de" stop-opacity=".28"/></linearGradient></defs>
           <g stroke="url(#water-tone)" fill="none" stroke-linecap="round"><path class="voice-echo"/><path class="voice-echo"/><path class="voice-echo"/><path class="intro-water" data-scene-line d="M0 70H185C370 70 385 62 435 50S518 110 569 73 624 22 678 58 746 88 796 72 938 70 1200 70"/></g>
         </svg></div>
-        <p class="intro-message">I build AI tools for conversations across languages,<br class="wide-break"> engineering drawings, and voice interviews.</p>
-        <div class="intro-actions"><a class="button primary" href="#silto">Explore my work</a><a class="text-link" href="cv.html">View résumé</a></div>
+        <p class="intro-message" data-i18n="intro.message">I build AI tools for conversations across languages,<br class="wide-break"> engineering drawings, and voice interviews.</p>
+        <div class="intro-actions"><a class="button primary" href="#silto" data-i18n="intro.explore">Explore my work</a><a class="text-link" href="cv.html" data-i18n="intro.cv">View résumé</a></div>
       </div>
     </section>
 
 <section class="deck-scene project-scene" id="silto" data-title="Silto" aria-labelledby="silto-title"><div class="page-inner wrap"><article id="silto-project" class="silto-chapter" aria-labelledby="silto-title">
         <div class="si-copy">
-          <p class="si-kicker">Independent developer · Android</p>
+          <p class="si-kicker" data-i18n="si.kicker">Own product · Android · built alone</p>
           <h3 id="silto-title">Silto</h3>
-          <p class="si-subtitle">One phone for a conversation in Finnish and Chinese.</p>
+          <p class="si-subtitle" data-i18n="si.subtitle">A Finnish speaker and a Chinese speaker share one phone. Each talks in their own language, and Silto interprets in about a second.</p>
           <ul class="si-body si-challenges">
-            <li><strong>Spoken Finnish.</strong> On the same recording, Silto picked up words that GPT-Live missed.</li>
-            <li><strong>Speak either language.</strong> Switch between Finnish and Chinese. Silto knows which way to translate.</li>
-            <li><strong>Live translation.</strong> A language model translates as you speak. It remembers who you were talking about in the last sentence.</li>
+            <li data-i18n="si.c1"><strong>Everyday Finnish is hard to hear.</strong> People say <i lang="fi">mä oon</i>, not <i lang="fi">minä olen</i>. I tested speech engines on real recordings; on the same clips, Silto caught words that GPT-Live missed.</li>
+            <li data-i18n="si.c2"><strong>One microphone, two languages.</strong> Nobody presses a button to say who is talking. Silto works out the direction of every sentence by itself.</li>
+            <li data-i18n="si.c3"><strong>Meaning carries over.</strong> Finnish <i lang="fi">hän</i> is both “he” and “she”. Silto reads the previous sentence, so “my sister … <i lang="fi">hän</i>” becomes <span lang="zh">她</span> (she).</li>
           </ul>
           <ul class="tech-row" aria-label="Technologies"><li>Flutter</li><li>Node.js</li><li>WebSocket</li><li>Speechmatics</li><li>Azure Speech</li><li>OpenAI API</li><li>PostgreSQL</li></ul>
           <dl class="si-metrics">
-            <div><dt>100%</dt><dd>accuracy in telling Finnish and Chinese apart</dd></div>
+            <div><dt>≈ 1 s</dt><dd data-i18n="si.m1">from speech to translation</dd></div>
+            <div><dt>100%</dt><dd data-i18n="si.m2">right language direction</dd></div>
           </dl>
           <div class="si-actions">
-          <a class="si-link" href="https://silto.fi">Visit silto.fi</a>
+          <a class="si-link" href="https://silto.fi" data-i18n="si.visit">Visit silto.fi</a>
           <details class="si-notes">
-            <summary>Test results</summary>
+            <summary data-i18n="si.notes">Why it was hard</summary>
             <dl class="si-results">
-              <dt>What did GPT-Live miss?</dt>
-              <dd>I played the same nine Finnish recordings to Silto’s speech recogniser, GPT-Live and Whisper. In one, the speaker ended by saying how they felt. Silto and Whisper picked up those words. GPT-Live missed them.</dd>
-              <dt>How does Silto handle everyday Finnish?</dt>
-              <dd>In a recorded interview, a nurse said <i lang="fi">mä oon</i> (“I am”). The subtitles used the written form, <i lang="fi">olen</i>. Silto picked up the words the nurse actually said. On a separate 83-second Yle news clip, its transcript differed from the captions by 23 word edits across 165 words (13.9% word error rate).</dd>
-              <dd>Aalto researchers studied conversational Finnish on a different set of recordings. They reported a 48.4% word error rate in 2016 and 27.1% in 2017. <a class="text-link" href="https://www.isca-archive.org/interspeech_2016/enarvi16_interspeech.pdf#page=3">2016 study</a> · <a class="text-link" href="https://arxiv.org/abs/1707.04227">2017 follow-up</a></dd>
-              <dt>What happens when the other person answers?</dt>
-              <dd>You can ask a question in Finnish and get an answer in Chinese. Both people use the same microphone. Silto detects the language and puts the translation on the other person’s side of the screen.</dd>
-              <dt>Why use a language model for translation?</dt>
-              <dd>Finnish uses <i lang="fi">hän</i> for both “he” and “she”. In one test, the speaker had just mentioned a sister. Silto used the previous sentence to choose <span lang="zh">她</span> (“she”) in the Chinese translation.</dd>
+              <dt data-i18n="si.n1t">Why so few tools exist for Finnish and Chinese</dt>
+              <dd data-i18n="si.n1">Interpreting apps are built for big language pairs. Finnish and Chinese are both hard for machines, and a live conversation leaves no time to fix mistakes. Silto is made for the moments where that matters: at the doctor’s, at school, at an office counter.</dd>
+              <dt data-i18n="si.n2t">Hearing everyday Finnish</dt>
+              <dd data-i18n="si.n2">General speech models learn mostly from written-style Finnish, so they mishear casual speech and cut long turns. I compared engines on real recordings, chose Speechmatics’ real-time medical model and tuned when a turn ends. In a recorded interview a nurse said <i lang="fi">mä oon</i>; the subtitles changed it to <i lang="fi">olen</i>, but Silto wrote what she actually said. On the same nine recordings, Silto and Whisper caught words that GPT-Live missed.</dd>
+              <dd data-i18n="si.n2b">For scale: Aalto researchers measured 48.4% word errors on conversational Finnish in 2016 and 27.1% in 2017, on different recordings. <a class="text-link" href="https://www.isca-archive.org/interspeech_2016/enarvi16_interspeech.pdf#page=3">2016 study</a> · <a class="text-link" href="https://arxiv.org/abs/1707.04227">2017 follow-up</a></dd>
+              <dt data-i18n="si.n3t">Chinese has no spaces</dt>
+              <dd data-i18n="si.n3">To software, a whole Chinese passage can look like one long word. I used Unicode word segmentation to find where sentences end, so the translator always gets complete thoughts.</dd>
+              <dt data-i18n="si.n4t">Working out who is speaking</dt>
+              <dd data-i18n="si.n4">Both people talk into the same microphone. To get the direction right every time, I designed a three-layer decision network. Then I simplified it to two layers – Azure language identification plus a language-model check – with the same result: the right direction, every time. The translation appears on the other person’s side of the screen.</dd>
+              <dt data-i18n="si.n5t">Text that doesn’t jump</dt>
+              <dd data-i18n="si.n5">Speech recognition keeps revising what it heard. Silto shows drafts while people talk, translates only confirmed sentences, and quietly replaces a line if a late correction arrives.</dd>
+              <dt data-i18n="si.n6t">Getting the details right</dt>
+              <dd data-i18n="si.n6">A medical test set checks negations, numbers, doses and units, and its results chose the translation model. More than 500 automated tests guard the pipeline.</dd>
             </dl>
-            <p>The demo shows a scripted conversation on a Samsung Android phone.</p>
-            <a class="text-link" href="assets/silto-android-session.mp4">View the full-size Android recording</a>
+            <p data-i18n="si.n7">I designed and built all of it myself: the Flutter app, the Node.js server, the speech pipeline, accounts and Stripe payments. The demo is a scripted conversation on a Samsung Android phone.</p>
+            <a class="text-link" href="assets/silto-android-session.mp4" data-i18n="si.full">View the full-size Android recording</a>
           </details>
           </div>
         </div>
@@ -102,7 +109,7 @@
             </div>
           </div>
           <figcaption id="si-caption">
-            <a href="assets/silto-android-session.mp4" aria-label="Open full-size Silto Android recording">Android recording</a>
+            <a href="assets/silto-android-session.mp4" aria-label="Open full-size Silto Android recording" data-i18n="si.rec">Android recording</a>
             <button type="button" class="si-playback" hidden>Pause</button>
           </figcaption>
         </figure>
@@ -110,11 +117,15 @@
 <section class="deck-scene project-scene" id="weld" data-title="Weld agent" aria-labelledby="weld-title"><div class="page-inner wrap"><article id="weld-project" class="weld-chapter" aria-labelledby="weld-title">
         <div class="weld-layout">
           <div class="weld-copy">
-            <p class="weld-kicker">CoRe research group · Turku UAS</p>
-            <h3 id="weld-title">Weld <span class="weld-title-long">traceability </span><em>agent.</em></h3>
-            <p class="weld-lede">The vision model missed the joint where two elbows met.</p>
-            <p class="weld-overview">Two elbows joined end to end have three joints. I traced the pipe runs and bends as a graph to flag where their ends meet. Workers confirm welds in Telegram and attach a site photo to each record.</p>
-            <p class="weld-mobile-summary">A vision model missed the joint between two elbows. I traced the pipe to flag where their ends meet.</p>
+            <p class="weld-kicker" data-i18n="we.kicker">CoRe research group · Turku UAS</p>
+            <h3 id="weld-title" data-i18n="we.title">Weld <span class="weld-title-long">traceability </span><em>agent.</em></h3>
+            <p class="weld-lede" data-i18n="we.lede">Every factory draws its pipes differently. AI vision models could not find the welds.</p>
+            <ul class="si-body si-challenges weld-overview">
+              <li data-i18n="we.c1"><strong>Even GPT-5.5 missed one.</strong> Shown two elbows joined together, it found the two outer joints and missed the one in the middle.</li>
+              <li data-i18n="we.c2"><strong>So I followed the pipe instead.</strong> The pipe network looks the same in every drawing style, and welds sit where its pieces meet. On our test drawings it found every weld and drawing number.</li>
+              <li data-i18n="we.c3"><strong>From paper to the field.</strong> Workers confirm each weld in Telegram with a photo, and the drawing becomes a 3D model.</li>
+            </ul>
+            <p class="weld-mobile-summary" data-i18n="we.mobile">AI vision models missed welds on unfamiliar drawings. I followed the pipe network instead and found every weld on our test drawings.</p>
             <ul class="tech-row" aria-label="Technologies"><li>Python</li><li>OpenCV</li><li>Graph topology</li><li>OCR + VLMs</li><li>FLUX</li><li>TripoSR</li><li>OpenAI tool calling</li></ul>
           </div>
           <figure class="weld-workbench" data-step="0" aria-label="Drawing-to-mesh walkthrough">
@@ -156,35 +167,35 @@
             </div>
             <figcaption class="weld-panel">
               <div class="weld-steps" aria-label="Reconstruction stages" role="group" hidden>
-                <button type="button" data-choice="0" aria-pressed="true">Drawing</button>
-                <button type="button" data-choice="1" aria-pressed="false">Topology</button>
-                <button type="button" data-choice="2" aria-pressed="false">FLUX image</button>
-                <button type="button" data-choice="3" aria-pressed="false">3D mesh</button>
+                <button type="button" data-choice="0" aria-pressed="true" data-i18n="we.s0">Drawing</button>
+                <button type="button" data-choice="1" aria-pressed="false" data-i18n="we.s1">Topology</button>
+                <button type="button" data-choice="2" aria-pressed="false" data-i18n="we.s2">FLUX image</button>
+                <button type="button" data-choice="3" aria-pressed="false" data-i18n="we.s3">3D mesh</button>
               </div>
               <p class="weld-caption">Follow the four straight runs between the fittings.</p>
-              <label class="weld-rotation" hidden>Rotate mesh <input type="range" min="0" max="359" value="0" step="1" aria-label="Mesh viewing angle"></label>
+              <label class="weld-rotation" hidden><span data-i18n="we.rotate">Rotate mesh</span> <input type="range" min="0" max="359" value="0" step="1" aria-label="Mesh viewing angle"></label>
             </figcaption>
           </figure>
         </div>
         <details class="weld-notes">
-          <summary>Engineering notes and source</summary>
-          <p><a class="text-link" href="https://github.com/wycffff/Weld_map_understanding_and_weld_traceability_assistant">Drawing analysis source</a> · <a class="text-link" href="https://github.com/wycffff/Weld_map_understanding_and_weld_traceability_assistant_agent">Telegram agent source</a></p>
+          <summary data-i18n="we.notes">How I solved it</summary>
+          <p><a class="text-link" href="https://github.com/wycffff/Weld_map_understanding_and_weld_traceability_assistant" data-i18n="we.src1">Drawing analysis source</a> · <a class="text-link" href="https://github.com/wycffff/Weld_map_understanding_and_weld_traceability_assistant_agent" data-i18n="we.src2">Telegram agent source</a></p>
           <div class="weld-note-grid">
             <div>
-              <h4>How I found candidate joints</h4>
-              <p>I gave GPT-5.5 a close-up of two adjoining elbows and told it which three joints to find. It located the two outer joints and missed the one they shared.</p>
-              <p>OCR reads the weld tags. I masked text and tables, then used OpenCV to pair parallel strokes and trace the pipe centreline. At a weld-neck flange, for example, the pipe end is a weld candidate and the mating faces bolt together. A vision-language model can review ambiguous regions. A person confirms the physical location.</p>
-              <figure><img loading="lazy" src="assets/weld-2-topology.webp" width="230" height="250" alt="Extracted pipe graph in green over a second isometric drawing."><figcaption>Pipe network extracted from another drawing</figcaption></figure>
+              <h4 data-i18n="we.n1t">Why the AI could not find welds</h4>
+              <p data-i18n="we.n1">Every company draws piping its own way, so vision-language models that did fine on one drawing failed on the next. Even on a simple close-up of two elbows, GPT-5.5 missed the shared joint.</p>
+              <p data-i18n="we.n1b">The pipe itself is the same in every style. I hid the text and tables, traced the pipe’s centre line with OpenCV and turned it into a graph of runs, bends and fittings. Welds sit where those pieces meet. OCR reads the weld tags, a vision-language model checks unclear spots, and a person confirms the location on site.</p>
+              <figure><img loading="lazy" src="assets/weld-2-topology.webp" width="230" height="250" alt="Extracted pipe graph in green over a second isometric drawing."><figcaption data-i18n="we.f1">Pipe network traced from another drawing</figcaption></figure>
             </div>
             <div>
-              <h4>Why I added a shaded image</h4>
-              <p>In early 3D tests, open pipe ends could merge or branches disappear. I used the traced route to specify which ends and bends FLUX should keep, then screened its images for extra or broken connections. TripoSR turned a selected image into a mesh we could rotate and compare with the drawing. Dimensions still need checking against the original.</p>
-              <div class="weld-originals"><figure><img loading="lazy" src="assets/weld-4-intermediate.webp" width="260" height="252" alt="Shaded FLUX image showing a red-brown pipe assembly."><figcaption>Shaded image generated by FLUX</figcaption></figure><figure><img loading="lazy" src="assets/weld-5-mesh.webp" width="295" height="125" alt="Three rendered views of the reconstructed pipe mesh."><figcaption>TripoSR mesh from three angles</figcaption></figure></div>
+              <h4 data-i18n="we.n2t">From a 2D drawing to a 3D model</h4>
+              <p data-i18n="we.n2">Image-to-3D models learn from photos, so thin black lines mean little to them: pipe ends merged and branches vanished. I worked backwards from what the 3D model needs. The traced route tells FLUX which ends and bends to keep, FLUX paints a shaded image, and TripoSR builds a mesh we can rotate next to the drawing. Dimensions still need checking against the original.</p>
+              <div class="weld-originals"><figure><img loading="lazy" src="assets/weld-4-intermediate.webp" width="260" height="252" alt="Shaded FLUX image showing a red-brown pipe assembly."><figcaption data-i18n="we.f2">Shaded image from FLUX</figcaption></figure><figure><img loading="lazy" src="assets/weld-5-mesh.webp" width="295" height="125" alt="Three rendered views of the reconstructed pipe mesh."><figcaption data-i18n="we.f3">TripoSR mesh from three angles</figcaption></figure></div>
             </div>
             <div>
-              <h4>What an inspector can look up</h4>
-              <p>A worker can send a site photo in Telegram with the drawing number and weld ID, then record who completed the joint. An inspector can look up W03 on that drawing and retrieve its status, worker and photo.</p>
-              <figure><img loading="lazy" src="assets/weld-3-telegram.webp" width="680" height="495" alt="Telegram conversation confirming weld IDs on an annotated drawing."><figcaption>Weld positions confirmed in the field agent</figcaption></figure>
+              <h4 data-i18n="we.n3t">A history for every weld</h4>
+              <p data-i18n="we.n3">In the field, a worker sends a photo in Telegram with the drawing number and weld ID and records who completed the joint. An inspector can later look up W03 on that drawing and see its status, worker and photo.</p>
+              <figure><img loading="lazy" src="assets/weld-3-telegram.webp" width="680" height="495" alt="Telegram conversation confirming weld IDs on an annotated drawing."><figcaption data-i18n="we.f4">Weld positions confirmed in the field agent</figcaption></figure>
             </div>
           </div>
         </details>
@@ -192,45 +203,48 @@
 <section class="deck-scene project-scene" id="interview" data-title="AI Interview" aria-labelledby="interview-title"><div class="page-inner wrap"><article class="research-chapter interview-chapter" id="interview-project" aria-labelledby="interview-title">
         <div class="research-layout">
           <div class="research-copy">
-            <p class="research-kicker">INSIGHT Lab · Main developer</p>
+            <p class="research-kicker" data-i18n="iv.kicker">INSIGHT Lab · Turku UAS · main developer</p>
             <h3 id="interview-title">AI <em>Interview.</em></h3>
-            <p class="research-lead">I built a self-hosted platform where staff publish voice questionnaires, set rules for follow-ups, and review the answers in a structured report.</p>
-            <ul class="tech-row" aria-label="Technologies"><li>Next.js</li><li>PostgreSQL</li><li>Whisper</li><li>Ollama</li><li>Docker</li></ul>
+            <p class="research-lead" data-i18n="iv.lead">People answer a questionnaire by speaking. The AI notices a missing detail, asks one follow-up and writes the report. I took it from a research demo to a product an organisation can run on its own servers.</p>
+            <ul class="si-body si-challenges">
+              <li data-i18n="iv.c1"><strong>An AI that asks, within limits.</strong> Staff set the purpose and at most two follow-ups per question. Broken AI output is caught and repaired, so no answer is lost.</li>
+              <li data-i18n="iv.c2"><strong>Private data stays in-house.</strong> It runs fully offline with Whisper and Ollama, or with cloud AI. Background jobs survive a crash and pick up where they stopped.</li>
+            </ul>
+            <ul class="tech-row" aria-label="Technologies"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Whisper</li><li>Ollama</li><li>Docker</li><li>Kubernetes</li></ul>
         <div class="research-notes">
           <details>
-            <summary>Watch film <span class="research-note-meta">2:26</span></summary>
+            <summary><span data-i18n="iv.film">Watch film</span> <span class="research-note-meta">2:26</span></summary>
             <video src="assets/ai-interview-promo.mp4" poster="assets/interview-poster.webp" aria-label="AI Interview product walkthrough" controls preload="none" playsinline></video>
           </details>
           <details>
-            <summary>Engineering notes</summary>
-            <p>At the INSIGHT Lab at Turku UAS, I turned a research demo into a service with staff accounts, private invitations and reports that staff can check against the original answers.</p>
-              <h4>Who decides what the AI asks?</h4><p>For each question, the author can turn follow-ups off or allow one or two to clarify an answer or explore it further. Publishing freezes those rules for everyone using that version.</p>
-              
+            <summary data-i18n="iv.notes">How it works</summary>
+            <p data-i18n="iv.n0">At the INSIGHT Lab at Turku UAS I was the main developer. I turned a research demo into a service with staff accounts, private invitations and reports that staff can check against the original answers.</p>
+              <h4 data-i18n="iv.n1t">Who decides what the AI asks?</h4><p data-i18n="iv.n1">For each question, the author can turn follow-ups off or allow one or two to clarify an answer. Publishing freezes those rules for everyone answering that version.</p>
               <div class="interview-notes-grid">
-              <div><h4>From invitation to report</h4><p>Respondents open a link or QR code and answer aloud. Staff can check a flagged number against the retained recording, then export the report to PDF, Word or JSON.</p>
-                <h4>Keeping interviews in-house</h4><p>The Docker package runs Whisper and Ollama locally. Organisations can also use cloud AI providers or deploy to Kubernetes or OpenShift, including CSC Rahti. Staff set recording retention when they publish.</p></div>
-              <figure><img src="assets/interview-admin.webp" width="1100" height="619" loading="lazy" alt="AI Interview staff screen for creating, publishing and sharing questionnaires."><figcaption>The staff questionnaire editor</figcaption></figure>
+              <div><h4 data-i18n="iv.n2t">From invitation to report</h4><p data-i18n="iv.n2">Respondents open a link or QR code and answer aloud. Staff can check a flagged number against the kept recording, then export the report to PDF, Word or JSON.</p>
+                <h4 data-i18n="iv.n3t">Keeping interviews in-house</h4><p data-i18n="iv.n3">The Docker package runs Whisper and Ollama locally. Organisations can also use cloud AI or deploy to Kubernetes, including CSC Rahti. Full manuals exist in English and Finnish.</p></div>
+              <figure><img src="assets/interview-admin.webp" width="1100" height="619" loading="lazy" alt="AI Interview staff screen for creating, publishing and sharing questionnaires."><figcaption data-i18n="iv.f1">The staff questionnaire editor</figcaption></figure>
             </div>
           </details>
         </div>
           </div>
           <figure class="interview-figure" data-interview-demo>
             <div class="interview-app" data-thread-stage>
-              <header class="interview-app-head"><strong>AI Interview</strong><span>Getting to know your project</span></header>
+              <header class="interview-app-head"><strong>AI Interview</strong><span data-i18n="iv.app">Getting to know your project</span></header>
               <div class="interview-page">
-                <div data-interview-view><span class="interview-role">Question 2 of 2</span><h4>How much funding did the project use, how many people took part, and how long did it take?</h4></div>
-                <div data-interview-view hidden><span class="interview-role follow-role">Follow-up question</span><h4>And how long did the project take?</h4></div>
-                <div data-interview-view hidden><span class="interview-role">Completed interview</span><h4>Project report</h4></div>
+                <div data-interview-view><span class="interview-role" data-i18n="iv.q2">Question 2 of 2</span><h4 data-i18n="iv.q">How much funding did the project use, how many people took part, and how long did it take?</h4></div>
+                <div data-interview-view hidden><span class="interview-role follow-role" data-i18n="iv.fu">Follow-up question</span><h4 data-i18n="iv.fq">And how long did the project take?</h4></div>
+                <div data-interview-view hidden><span class="interview-role" data-i18n="iv.done">Completed interview</span><h4 data-i18n="iv.report">Project report</h4></div>
                 <div class="interview-signal"><svg viewBox="0 0 640 48" preserveAspectRatio="none" aria-hidden="true"><path data-scene-line data-interview-line d="M0 24H95C105 24 105 18 115 18S128 32 137 32S149 10 158 10S170 38 181 38S196 15 207 15S219 29 229 29S239 24 250 24H640"/></svg></div>
                 <div class="interview-response" data-interview-answer>
                   <div class="interview-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></svg></div>
-                  <div><span class="interview-role">Speech transcript</span><p class="interview-quote"><span data-interview-spoken>“We had about 40,000 euros and 12 people.”</span></p></div>
+                  <div><span class="interview-role" data-i18n="iv.tr">Speech transcript</span><p class="interview-quote"><span data-interview-spoken>“We had about 40,000 euros and 12 people.”</span></p></div>
                 </div>
-                <dl class="interview-report" data-interview-report hidden><div><dt>Funding</dt><dd>€40,000</dd></div><div><dt>People</dt><dd>12</dd></div><div><dt>Duration</dt><dd>8 months</dd></div></dl>
+                <dl class="interview-report" data-interview-report hidden><div><dt data-i18n="iv.r1">Funding</dt><dd>€40,000</dd></div><div><dt data-i18n="iv.r2">People</dt><dd>12</dd></div><div><dt data-i18n="iv.r3">Duration</dt><dd data-i18n="iv.r3v">8 months</dd></div></dl>
               </div>
             </div>
             <figcaption class="research-controls" aria-label="Product walkthrough stages">
-              <button type="button" data-interview-step aria-pressed="true">Answer</button><button type="button" data-interview-step aria-pressed="false">Follow-up</button><button type="button" data-interview-step aria-pressed="false">Report</button><button type="button" class="research-play" data-research-play>Pause</button>
+              <button type="button" data-interview-step aria-pressed="true" data-i18n="iv.b1">Answer</button><button type="button" data-interview-step aria-pressed="false" data-i18n="iv.b2">Follow-up</button><button type="button" data-interview-step aria-pressed="false" data-i18n="iv.b3">Report</button><button type="button" class="research-play" data-research-play>Pause</button>
             </figcaption>
           </figure>
         </div>
@@ -238,25 +252,25 @@
 <section class="deck-scene project-scene" id="thesis" data-title="Fly-brain thesis" aria-labelledby="thesis-title"><div class="page-inner wrap"><article class="research-chapter thesis-chapter" id="thesis-project" aria-labelledby="thesis-title">
         <div class="research-layout">
           <div class="research-copy">
-            <p class="research-kicker">Bachelor’s thesis · CSC Roihu</p>
-            <h3 id="thesis-title">Can a fly brain <em>steer?</em></h3>
-            <p class="research-lead">I connected a simulated car to a model of a fruit fly’s brain. The camera image goes in, a steering command comes out, and the next frame shows where the car went. On this run it passed eight bends before leaving the road.</p>
+            <p class="research-kicker" data-i18n="th.kicker">Bachelor’s thesis · CSC Roihu</p>
+            <h3 id="thesis-title" data-i18n="th.title">Can a fly brain <em>steer?</em></h3>
+            <p class="research-lead" data-i18n="th.lead">I connected a simulated car to a model of a fruit fly’s brain. The camera image goes in, a steering command comes out, and the next frame shows where the car went. On this run it passed eight bends before leaving the road.</p>
             <ul class="tech-row" aria-label="Technologies"><li>PyTorch</li><li>Reinforcement learning (PPO)</li><li>Unity simulator</li><li>Slurm</li><li>CSC Roihu supercomputer</li></ul>
-        <div class="research-notes"><details><summary>Research notes</summary>        <dl class="thesis-facts">
-          <div><dt>Neurons in the model</dt><dd>176,422</dd></div>
-          <div><dt>Parallel simulators per GPU</dt><dd>32</dd></div>
-          <div><dt>Recorded experiments and jobs</dt><dd>238</dd></div>
+        <div class="research-notes"><details><summary data-i18n="th.notes">Research notes</summary>        <dl class="thesis-facts">
+          <div><dt data-i18n="th.f1">Neurons in the model</dt><dd>176,422</dd></div>
+          <div><dt data-i18n="th.f2">Parallel simulators per GPU</dt><dd>32</dd></div>
+          <div><dt data-i18n="th.f3">Recorded experiments and jobs</dt><dd>238</dd></div>
         </dl>
-          <p>Each 160 × 120 camera frame is sampled at 817 positions matching the fly’s visual field. Those samples enter 1,634 visual input cells in a recurrent network built from the fly’s wiring. A learned readout maps 1,314 neural features to a steering command for the next simulator frame.</p><p>For my bachelor’s thesis at Turku UAS, I used PyTorch and PPO to train steering policies on CSC’s Roihu supercomputer, scheduling jobs with Slurm. I compared models on matched road starts to test road following, recovery and stability. In the final comparison neither model completed a normal route, and adding movement feedback slightly reduced progress on every paired road.</p>
-          <a class="text-link" href="https://wycffff.github.io/fly-connectome-driving/#results">Explore the matched-road results</a>
-          <p>The final seconds of the R38 movement-feedback run on road 28 pair each saved Unity camera frame with that instant’s model readings. The blue loop carries samples of the recorded brightness inputs and neural outputs to the signed steering command. The simulator also records when the car leaves the road.</p>
-        </details><a class="text-link" href="https://wycffff.github.io/fly-connectome-driving/?case=case-34&amp;t=193#replays">Full recorded drive</a></div>
+          <p data-i18n="th.n1">Each 160 × 120 camera frame is sampled at 817 positions matching the fly’s visual field. Those samples enter 1,634 visual input cells in a recurrent network built from the fly’s wiring. A learned readout maps 1,314 neural features to a steering command for the next simulator frame.</p><p data-i18n="th.n2">For my bachelor’s thesis at Turku UAS, I used PyTorch and PPO to train steering policies on CSC’s Roihu supercomputer, scheduling jobs with Slurm. I compared models on matched road starts to test road following, recovery and stability. In the final comparison neither model completed a normal route, and adding movement feedback slightly reduced progress on every paired road.</p>
+          <a class="text-link" href="https://wycffff.github.io/fly-connectome-driving/#results" data-i18n="th.results">Explore the matched-road results</a>
+          <p data-i18n="th.n3">The final seconds of the R38 movement-feedback run on road 28 pair each saved Unity camera frame with that instant’s model readings. The blue loop carries samples of the recorded brightness inputs and neural outputs to the signed steering command. The simulator also records when the car leaves the road.</p>
+        </details><a class="text-link" href="https://wycffff.github.io/fly-connectome-driving/?case=case-34&amp;t=193#replays" data-i18n="th.drive">Full recorded drive</a></div>
           </div>
           <figure class="thesis-figure" data-thesis-demo>
             <div class="thesis-loop" data-thread-stage>
               <svg class="thesis-diagram" viewBox="0 0 1000 430" aria-hidden="true">
                 <defs><marker id="road-return" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="9" refY="7" orient="auto"><polyline points="3,2 11,7 3,12"/></marker></defs>
-                <g class="thesis-bar"><path class="thesis-tick" d="M570 380V400M710 374V406M850 380V400"/><text x="570" y="426">left</text><text x="710" y="426">0</text><text x="850" y="426">right</text></g>
+                <g class="thesis-bar"><path class="thesis-tick" d="M570 380V400M710 374V406M850 380V400"/><text x="570" y="426" data-i18n="th.left">left</text><text x="710" y="426">0</text><text x="850" y="426" data-i18n="th.right">right</text></g>
                 <path class="thesis-line" data-scene-line data-thesis-line marker-end="url(#road-return)" d="M380 146H930Q960 146 960 176V360Q960 390 930 390H220Q190 390 190 360V280"/>
                 <g class="thesis-eye" data-eye></g>
                 <g class="thesis-brain" data-brain></g>
@@ -264,22 +278,22 @@
                 <circle class="thesis-cursor" data-thesis-cursor cx="380" cy="146" r="4.5"/>
               </svg>
               <div class="thesis-screen" data-road-start role="img" aria-label="Recorded 160 by 98 pixel camera view from the simulator as the car approaches and crosses the road edge."><span class="thesis-status" data-road-status>On road</span></div>
-              <span class="thesis-label tl-camera"><b>1</b> Camera <i>160 × 98 px</i></span>
-              <span class="thesis-label tl-eye"><b>2</b> Compound eye <i>817 samples</i></span>
-              <span class="thesis-label tl-brain"><b>3</b> Fly connectome <i>176,422 neurons</i></span>
-              <span class="thesis-label tl-steer"><b>4</b> Steering <strong data-road-command>Right</strong><output data-road-value>+0.20</output></span>
+              <span class="thesis-label tl-camera" data-i18n="th.l1"><b>1</b> Camera <i>160 × 98 px</i></span>
+              <span class="thesis-label tl-eye" data-i18n="th.l2"><b>2</b> Compound eye <i>817 samples</i></span>
+              <span class="thesis-label tl-brain" data-i18n="th.l3"><b>3</b> Fly connectome <i>176,422 neurons</i></span>
+              <span class="thesis-label tl-steer"><b>4</b> <span data-i18n="th.l4">Steering</span> <strong data-road-command>Right</strong><output data-road-value>+0.20</output></span>
             </div>
             <figcaption class="research-controls thesis-controls">
               <button type="button" class="research-play" data-research-play>Pause</button>
-              <span class="thesis-run">Recorded run · road 28</span>
-              <label for="road-scrub">Replay</label><input id="road-scrub" data-road-scrub aria-label="Replay time in seconds" type="range" min="193" max="203" step="1" value="193"><output for="road-scrub" data-road-clock>193 s</output>
+              <span class="thesis-run" data-i18n="th.run">Recorded run · road 28</span>
+              <label for="road-scrub" data-i18n="th.replay">Replay</label><input id="road-scrub" data-road-scrub aria-label="Replay time in seconds" type="range" min="193" max="203" step="1" value="193"><output for="road-scrub" data-road-clock>193 s</output>
             </figcaption>
           </figure>
         </div>
       </article></div></section>
 <section class="deck-scene skills-scene" id="skills" data-title="Skills" aria-labelledby="skills-title"><div class="page-inner wrap skills-layout">
-  <div class="scene-copy"><p class="scene-kicker">Skills</p><h2 id="skills-title">What I <em>build.</em></h2>
-    <p class="skills-lead">Four kinds of work I have shipped, and the tools behind each.</p>
+  <div class="scene-copy"><p class="scene-kicker" data-i18n="sk.kicker">Skills</p><h2 id="skills-title" data-i18n="sk.title">What I <em>build.</em></h2>
+    <p class="skills-lead" data-i18n="sk.lead">Four kinds of work I have shipped, and the tools behind each.</p>
     <figure class="skill-example">
       <svg viewBox="0 0 600 204" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <path class="skill-ink" data-scene-line d="M0 123H102L177 83H225L250 99H314V59L376 96L411 75L478 113H600"/>
@@ -289,30 +303,30 @@
     </figure>
   </div>
   <div class="skill-stories">
-<div class="skill-story" data-skill-story="0"><span class="skill-no">01</span><h3>AI applications</h3><p>LLM translation and analysis, agents with tool calling, vision-language models, OCR and computer vision.</p><ul class="stack"><li>OpenAI API</li><li>Ollama</li><li>VLMs</li><li>OpenCV</li><li>PyTorch</li></ul></div>
-<div class="skill-story" data-skill-story="1"><span class="skill-no">02</span><h3>Speech and real-time</h3><p>Streaming speech recognition, translation and speech synthesis, with live updates between app and server.</p><ul class="stack"><li>Speechmatics</li><li>Azure Speech</li><li>Whisper</li><li>WebSocket</li><li>MQTT</li></ul></div>
-<div class="skill-story" data-skill-story="2"><span class="skill-no">03</span><h3>Backend and data</h3><p>REST APIs, data models, background jobs that recover from failures, accounts and payments.</p><ul class="stack"><li>Python</li><li>FastAPI</li><li>Node.js</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
-<div class="skill-story" data-skill-story="3"><span class="skill-no">04</span><h3>Apps and deployment</h3><p>Mobile and web front ends, Docker packaging and cloud deployment, with manuals for the people who run them.</p><ul class="stack"><li>Flutter</li><li>Next.js</li><li>TypeScript</li><li>Docker</li><li>Azure</li></ul></div>
+<div class="skill-story" data-skill-story="0"><span class="skill-no">01</span><h3 data-i18n="sk.h0">AI applications</h3><p data-i18n="sk.p0">LLM translation and analysis, agents with tool calling, vision-language models, OCR and computer vision.</p><ul class="stack"><li>OpenAI API</li><li>Ollama</li><li>VLMs</li><li>OpenCV</li><li>PyTorch</li></ul></div>
+<div class="skill-story" data-skill-story="1"><span class="skill-no">02</span><h3 data-i18n="sk.h1">Speech and real-time</h3><p data-i18n="sk.p1">Streaming speech recognition, translation and speech synthesis, with live updates between app and server.</p><ul class="stack"><li>Speechmatics</li><li>Azure Speech</li><li>Whisper</li><li>WebSocket</li><li>MQTT</li></ul></div>
+<div class="skill-story" data-skill-story="2"><span class="skill-no">03</span><h3 data-i18n="sk.h2">Backend and data</h3><p data-i18n="sk.p2">REST APIs, data models, background jobs that recover from failures, accounts and payments.</p><ul class="stack"><li>Python</li><li>FastAPI</li><li>Node.js</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
+<div class="skill-story" data-skill-story="3"><span class="skill-no">04</span><h3 data-i18n="sk.h3">Apps and deployment</h3><p data-i18n="sk.p3">Mobile and web front ends, Docker packaging and cloud deployment, with manuals for the people who run them.</p><ul class="stack"><li>Flutter</li><li>Next.js</li><li>TypeScript</li><li>Docker</li><li>Azure</li></ul></div>
   </div>
 </div></section>
   <section class="deck-scene about-scene" id="about" data-title="About" aria-labelledby="about-title">
-    <div class="page-inner wrap about-layout"><div class="scene-copy"><p class="scene-kicker">About me</p><h2 id="about-title">Based in <em>Turku.</em></h2>
-    <p class="about-lead">I ran my own business for ten years. Now I build the AI tools I wish I’d had then.</p>
-    <p class="about-story">Outside work, I fish and follow TPS as a season-ticket holder.</p><a class="text-link" href="cv.html#education">Education and experience</a></div>
+    <div class="page-inner wrap about-layout"><div class="scene-copy"><p class="scene-kicker" data-i18n="ab.kicker">About me</p><h2 id="about-title" data-i18n="ab.title">Based in <em>Turku.</em></h2>
+    <p class="about-lead" data-i18n="ab.lead">I ran my own business for ten years. Now I build the AI tools I wish I’d had then.</p>
+    <p class="about-story" data-i18n="ab.story">I first studied TV directing in China, ran a business there for ten years, and moved to Turku in 2023 to study software. Outside work, I fish and follow TPS as a season-ticket holder.</p><a class="text-link" href="cv.html#education" data-i18n="ab.cv">Education and experience</a></div>
     <div class="career-trace"><svg viewBox="0 -100 100 400" preserveAspectRatio="none" aria-hidden="true">
       <path class="career-guide"/><path class="career-ink" data-scene-line d="M50 -100V-76L16 -61L50 -46L84 -61L50 -76L16 -61L31 -54V-42Q50 -31 69 -42V-54L84 -61V-45C84 -28 50 -30 50 0C50 14 29 13 27 25L19 41Q22 48 29 42Q35 50 42 42Q49 50 56 42Q63 50 70 42Q77 49 81 41L71 25H27V71H43V53H58V71H74V44C74 73 52 79 52 100V131Q38 122 20 123V154Q38 154 52 163Q68 153 85 154V123Q68 121 52 131V163C52 190 49 195 49 222H29Q25 222 25 226V252H76V226Q76 222 72 222H49H29Q25 222 25 226V252L17 263Q16 266 21 266H81Q85 266 84 263L76 252H48C48 272 50 275 50 300"/>
       <path class="career-glow" pathLength="100"/><circle class="career-tip" r="3.4" cx="50" cy="250"/></svg>
     <ol aria-label="Education and work milestones">
-      <li><span>2010–2014 · Graduated</span>BA in Broadcasting and Television Directing<small>Sichuan Conservatory of Music</small></li>
-      <li><span>2013</span>Founded a business</li>
-      <li><span>2023–Dec 2026 (expected)</span>BEng in ICT<small>Turku University of Applied Sciences</small></li>
-      <li><span>2026</span>Built applied AI tools at CoRe and INSIGHT Lab</li>
+      <li data-i18n="ab.t1"><span>2010–2014</span>BA, Broadcasting and TV Directing<small>Sichuan Conservatory of Music</small></li>
+      <li data-i18n="ab.t2"><span>2013–2026</span>Ran my own business<small>Supply, then a school cafeteria for 1,300 students</small></li>
+      <li data-i18n="ab.t3"><span>2023 – Dec 2026</span>BEng in ICT<small>Turku University of Applied Sciences</small></li>
+      <li data-i18n="ab.t4"><span>2026</span>Built applied AI tools at CoRe and INSIGHT Lab</li>
     </ol></div>
     </div>
   </section>
   <section class="deck-scene contact-scene" id="contact" data-title="Contact" aria-labelledby="contact-title">
-    <div class="contact-composition"><p class="scene-kicker">Turku, Finland · Available January 2027</p>
-    <h2 id="contact-title"><span class="sr-only">Let’s talk.</span>
+    <div class="contact-composition"><p class="scene-kicker" data-i18n="co.kicker">Turku, Finland · Available January 2027</p>
+    <h2 id="contact-title"><span class="sr-only" data-i18n="co.title">Let’s talk.</span>
       <svg class="invite-signature" viewBox="0 0 700 160" aria-hidden="true">
         <path class="invite-lead" data-scene-line d="M0 101H100Q138 101 153 94"/>
         <g class="hand-ink" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -331,7 +345,7 @@
         <circle class="invite-tip" r="2.1" cx="153" cy="94"/>
       </svg>
     </h2>
-    <p>Have a role in mind? I’d love to hear about it.</p>
+    <p data-i18n="co.text">Have a role in mind? I’d love to hear about it.</p>
     <a class="contact-email" href="mailto:wycfff@gmail.com">wycfff@gmail.com</a>
     <div class="contact-links"><a class="text-link" href="https://www.linkedin.com/in/yechuan-wei-78a9b0292/">LinkedIn</a><a class="text-link" href="https://github.com/wycffff">GitHub</a></div></div>
   </section></main>

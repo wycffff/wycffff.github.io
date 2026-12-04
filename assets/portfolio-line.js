@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const T = text => (window.T || (s => s))(text);
   const root = document.documentElement;
   const scenes = [...document.querySelectorAll('.deck-scene')];
   const main = document.querySelector('.deck-main');
@@ -29,11 +30,12 @@
     root.dataset.page = scene.id;
     document.dispatchEvent(new CustomEvent('portfolio:page', {detail: {page: scene.id, duration}}));
   }
+  document.addEventListener('portfolio:lang', () => {syncMotion(); updateControls();});
   function syncMotion() {
     still=osMotion.matches || manualPause;
     root.dataset.motion=still?'paused':'playing';
     motionButton.hidden=osMotion.matches;
-    motionButton.title=manualPause?'Resume motion':'Pause motion';
+    motionButton.title=T(manualPause?'Resume motion':'Pause motion');
     motionButton.setAttribute('aria-label',motionButton.title);
     motionButton.setAttribute('aria-pressed',String(still));
     if(still && transfer) finishTransfer();
@@ -121,8 +123,8 @@
     footer.querySelector('.page-count strong').textContent=current;
     back.disabled=index===0;
     forward.disabled=index===scenes.length-1;
-    back.title=back.disabled?'Previous page':'Previous · '+scenes[index-1].dataset.title;
-    forward.title=forward.disabled?'Next page':'Next · '+scenes[index+1].dataset.title;
+    back.title=back.disabled?T('Previous page'):T('Previous · ')+scenes[index-1].dataset.title;
+    forward.title=forward.disabled?T('Next page'):T('Next · ')+scenes[index+1].dataset.title;
     back.setAttribute('aria-label',back.title);forward.setAttribute('aria-label',forward.title);
     rail.forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     nav.forEach(a=>{
@@ -133,7 +135,7 @@
   }
   function updateReplay(scene) {
     replayButton.hidden = still || !['intro','contact'].includes(scene.id);
-    const label = scene.id==='contact' ? 'Replay lettering' : 'Replay intro';
+    const label = T(scene.id==='contact' ? 'Replay lettering' : 'Replay intro');
     replayButton.setAttribute('aria-label', label);
     replayButton.title = label;
     replayButton.querySelector('span').textContent = label;
@@ -250,7 +252,7 @@
       const title=document.createElement('strong');title.id='active-note-title';
       title.textContent=summary.textContent.trim();
       dialog.setAttribute('aria-labelledby',title.id);
-      const close=document.createElement('button');close.type='button';close.textContent='Close';
+      const close=document.createElement('button');close.type='button';close.textContent=T('Close');
       bar.append(title,close);
       const content=document.createElement('div');content.className='dialog-content';
       content.append(...elements);dialog.append(bar,content);document.body.append(dialog);

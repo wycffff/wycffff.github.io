@@ -3,97 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Résumé of Yechuan Wei, a software developer in Turku, Finland, working on applied AI, real-time audio, and self-hosted applications.">
-  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="Résumé of Yechuan Wei, software developer in Turku building applied AI: a Chinese–Finnish interpreter app, an AI that reads engineering drawings and a voice interview platform.">
+  <meta name="theme-color" content="#f7f6f1">
   <title>Résumé | Yechuan Wei</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/cv.css">
 </head>
 <body>
-  <div class="page">
-    <nav class="page-tools" aria-label="Résumé actions">
-      <a href="index.html">Back to portfolio</a>
-      <button id="print-cv" type="button" hidden>Print résumé</button>
-    </nav>
+  <nav class="tools" aria-label="Résumé actions">
+    <a href="index.html">← Back to portfolio</a>
+    <button id="print-cv" type="button" hidden>Save as PDF</button>
+  </nav>
 
-    <main class="resume" aria-labelledby="resume-name">
-      <header class="resume-header">
-        <div>
-          <h1 id="resume-name">Yechuan Wei</h1>
-          <p class="role">Software Developer · Applied AI</p>
-        </div>
-        <div class="contact">
-          <p>Turku, Finland</p>
-          <a href="mailto:wycfff@gmail.com">wycfff@gmail.com</a>
-          <a href="https://github.com/wycffff">GitHub / wycffff</a>
-          <a href="https://www.linkedin.com/in/yechuan-wei-78a9b0292/">LinkedIn / Yechuan Wei</a>
-        </div>
+  <article class="sheet" aria-labelledby="cv-name">
+    <aside class="side">
+      <section aria-labelledby="h-contact">
+        <h2 id="h-contact">Contact</h2>
+        <p class="row"><span>Location</span>Turku, Finland</p>
+        <p class="row"><span>Email</span><a href="mailto:wycfff@gmail.com">wycfff@gmail.com</a></p>
+        <p class="row"><span>Portfolio</span><a href="https://wycffff.github.io/">wycffff.github.io</a></p>
+        <p class="row"><span>GitHub</span><a href="https://github.com/wycffff">github.com/wycffff</a></p>
+        <p class="row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/yechuan-wei-78a9b0292/">yechuan-wei-78a9b0292</a></p>
+      </section>
+
+      <section aria-labelledby="h-available">
+        <h2 id="h-available">Availability</h2>
+        <p>Graduating in <b>December 2026</b>. Available for full-time work from <b>January 2027</b>.</p>
+      </section>
+
+      <section aria-labelledby="h-education">
+        <h2 id="h-education">Education</h2>
+        <div class="edu"><b>BEng, Information and Communication Technology</b><small>Turku University of Applied Sciences</small><small>2023 – Dec 2026 · Data Engineering and AI</small><small>Graduating December 2026</small></div>
+        <div class="edu"><b>BA, Broadcasting and Television Directing</b><small>Sichuan Conservatory of Music</small><small>2010 – 2014</small></div>
+      </section>
+
+      <section aria-labelledby="h-lang">
+        <h2 id="h-lang">Languages</h2>
+        <p class="lang"><span>Chinese</span><span>Native</span></p>
+        <p class="lang"><span>English</span><span>Professional</span></p>
+        <p class="lang"><span>Finnish</span><span>Basic</span></p>
+      </section>
+
+      <section aria-labelledby="h-skills">
+        <h2 id="h-skills">Skills</h2>
+        <div class="skill"><b>Programming</b><div class="tags"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>Dart</span></div></div>
+        <div class="skill"><b>Backend and data</b><div class="tags"><span>Node.js</span><span>Next.js</span><span>FastAPI</span><span>Flask</span><span>REST APIs</span><span>PostgreSQL</span><span>SQLite</span><span>WebSocket</span><span>MQTT</span></div></div>
+        <div class="skill"><b>AI and speech</b><div class="tags"><span>OpenAI API</span><span>AI agents</span><span>Tool calling</span><span>Ollama</span><span>Vision-language models</span><span>Whisper</span><span>Speechmatics</span><span>Azure Speech</span><span>OCR</span><span>OpenCV</span><span>PyTorch</span></div></div>
+        <div class="skill"><b>Apps and infrastructure</b><div class="tags"><span>Flutter</span><span>Docker</span><span>Kubernetes</span><span>Git</span><span>Azure</span><span>Linux / WSL</span><span>CSC</span></div></div>
+        <div class="skill"><b>Tools</b><div class="tags"><span>Codex</span><span>Claude Code</span><span>VS Code</span></div></div>
+      </section>
+
+      <section aria-labelledby="h-life">
+        <h2 id="h-life">Life in Turku</h2>
+        <p>I have lived in Turku for three years and plan to stay. TPS season-ticket holder since I arrived; on free days I go fishing.</p>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header>
+        <h1 class="name" id="cv-name">Yechuan Wei</h1>
+        <p class="role">Software Developer · Applied AI</p>
+        <svg class="wire" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cv-signal"><stop offset="0" stop-color="#0f8f86"/><stop offset="1" stop-color="#2a4fd6"/></linearGradient></defs><path d="M0 7h150c8 0 9-6 13-6s4 12 8 12 4-12 8-12 4 12 8 12 5-6 13-6h200"/></svg>
       </header>
 
-      <p class="intro">I’m a final-year ICT student at Turku University of Applied Sciences, specializing in Data Engineering and AI. I build applications that combine speech, vision, and language models with software people can use day to day. Available for full-time work from January 2027.</p>
+      <section aria-labelledby="h-profile">
+        <h2 id="h-profile">Profile</h2>
+        <p class="profile">Final-year ICT student in Data Engineering and AI. I build AI applications people actually use: a Chinese–Finnish interpreter app, an assistant that reads engineering drawings, and a voice interview platform. On each one I did the whole job – app, backend, AI, deployment and documentation – and each one started from a problem the existing tools could not solve. Before software, I ran my own business in China for ten years, so I am used to owning results, not just tasks.</p>
+      </section>
 
-      <section class="resume-section" aria-labelledby="projects">
-        <h2 id="projects">Selected projects</h2>
-        <div class="entries">
-          <article class="entry">
-            <header><h3>Silto · <a href="https://silto.fi">silto.fi</a></h3><span>Mar 2026–present</span></header>
-            <p>Built an Android app for Finnish–Chinese conversations. Silto identifies the language with 100% accuracy. It translates as people speak and uses what they just said to make sense of the next sentence. On the same Finnish recording, Silto picked up words that GPT-Live missed.</p>
-            <p class="tech">Flutter, Dart, Node.js, WebSocket, Speechmatics, Azure Speech, OpenAI API</p>
-          </article>
-          <article class="entry">
-            <header><h3><a href="index.html#weld">Weld traceability assistant</a></h3><span>May–Jul 2026</span></header>
-            <p>Used pipe geometry to locate likely welds on isometric drawings. Traced connected runs and fittings, read labels with OCR and built a Telegram agent for workers to confirm joints and attach photos and inspection records to each weld ID.</p>
-            <p class="tech">Python, OpenCV, OCR, vision-language models, SQLite, Telegram</p>
-          </article>
-          <article class="entry">
-            <header><h3><a href="index.html#interview">AI Interview</a></h3><span>Sep–Nov 2026</span></header>
-            <p>Led development of a self-hosted voice questionnaire for INSIGHT Lab. Staff choose the information to collect and when to ask a follow-up, then review the answers in a structured report they can export to Word or PDF.</p>
-            <p class="tech">Next.js, TypeScript, PostgreSQL, Docker, Whisper, Ollama</p>
-          </article>
-          <article class="entry">
-            <header><h3>Fruit-fly connectome driving</h3><span>2026</span></header>
-            <p>For my bachelor’s thesis, I built a neural network from fruit-fly brain wiring and trained it with reinforcement learning to drive from camera images in a simulator. <a href="https://github.com/wycffff/fly-connectome-driving">Thesis code on GitHub</a>.</p>
-            <p class="tech">Python, PyTorch, PPO, driving simulation</p>
-          </article>
+      <section aria-labelledby="h-projects">
+        <h2 id="h-projects">Selected projects</h2>
+
+        <div class="item">
+          <div class="head"><h3>Silto <small>– Chinese–Finnish interpreter app</small></h3><span class="date">Mar 2026 – present</span></div>
+          <p class="context">Own product, built alone · <a href="https://silto.fi">silto.fi</a> · Android beta: join <a href="https://groups.google.com/g/silto-testers">silto-testers</a>, then <a href="https://play.google.com/apps/testing/fi.silto.app">install</a></p>
+          <p class="stack">Flutter · Node.js · WebSocket · Speechmatics · Azure Speech · OpenAI API · PostgreSQL · Stripe · Azure</p>
+          <p class="lead">Two people share one phone and each speaks their own language; Silto interprets in about a second – at the doctor’s, at school, at an office counter. Almost no tools exist for this language pair.</p>
+          <ul>
+            <li><b>Everyday Finnish:</b> general models misheard spoken Finnish and cut long turns. I compared engines on real recordings, chose Speechmatics’ real-time medical model and tuned turn detection. On the same recordings, Silto caught words GPT-Live missed.</li>
+            <li><b>Chinese has no spaces:</b> a whole passage looked like one word. Unicode word segmentation now finds sentence boundaries, so the translator always gets complete thoughts.</li>
+            <li><b>Who is speaking:</b> one microphone, two languages, no buttons. I designed a three-layer decision network to get the language direction right every time, then simplified it to two layers (Azure language ID + an LLM check) with the same 100% accuracy.</li>
+            <li><b>Getting details right:</b> a medical test set for negations, numbers, doses and units chose the translation model; 500+ automated tests guard the pipeline. Accounts and Stripe payments included.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="head"><h3>Weld agent <small>– AI that reads engineering drawings</small></h3><span class="date">May – Jul 2026</span></div>
+          <p class="context">Internship · CoRe research group, Turku UAS</p>
+          <p class="stack">Python · vision-language models (Qwen-VL, GPT) · OpenAI tool calling · OCR · OpenCV · FLUX · TripoSR · Telegram · SQLite</p>
+          <p class="lead">Finds every weld on a piping drawing and keeps its history from fabrication to inspection.</p>
+          <ul>
+            <li><b>No two drawings are alike:</b> every factory draws its own way, and vision models – even GPT-5.5 – missed welds on unseen drawings. I extract the pipe network as a graph, which looks the same in every style; welds sit where its parts meet. It found every weld and drawing number on our test drawings.</li>
+            <li><b>2D → 3D:</b> image-to-3D models learn from photos, so thin black lines meant nothing to them. I worked back from what they need: the traced route guides FLUX to draw a shaded image, and TripoSR builds a model you can turn next to the drawing.</li>
+            <li><b>Field use:</b> a Telegram agent (OpenAI tool calling) records welds, welders, inspections and photos by chat.</li>
+          </ul>
+          <div class="pipeline">
+            <figure><img src="assets/weld-1-drawing.webp" alt="Piping drawing"><figcaption>1 · Drawing</figcaption></figure>
+            <figure><img src="assets/weld-2-topology.webp" alt="Extracted pipe network"><figcaption>2 · Pipe network</figcaption></figure>
+            <figure><img src="assets/weld-4-intermediate.webp" alt="Shaded intermediate image"><figcaption>3 · Shaded image</figcaption></figure>
+            <figure><img src="assets/weld-5-mesh.webp" alt="3D model"><figcaption>4 · 3D model</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="head"><h3>AI Interview <small>– voice questionnaire platform</small></h3><span class="date">Sep – Nov 2026</span></div>
+          <p class="context">Internship · INSIGHT Lab, Turku UAS · main developer · <a href="index.html#interview">product video</a></p>
+          <p class="stack">Next.js · TypeScript · PostgreSQL · Docker · Kubernetes · Whisper · Ollama · OpenAI API</p>
+          <p class="lead">People answer by speaking; the AI notices what is missing, asks a follow-up and writes the report. I took it from a research demo to a product an organisation can run on its own servers.</p>
+          <ul>
+            <li><b>Runs anywhere:</b> fully local AI (Whisper, Ollama) or cloud APIs; own server, a laptop or Kubernetes (CSC Rahti); one-command install.</li>
+            <li><b>AI that asks within limits:</b> staff set the purpose and up to two follow-ups per question; broken AI output is caught and repaired, so no answer is lost.</li>
+            <li><b>Built for organisations:</b> staff roles, versioned questionnaires, invitation links and QR codes, PDF / Word / JSON reports, crash-safe background jobs, retention and deletion.</li>
+            <li>Full manuals in English and Finnish. The project owner plans production deployment.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="head"><h3>Bachelor’s thesis <small>– a fruit-fly brain that drives a car</small></h3><span class="date">2026</span></div>
+          <p class="stack">Python · PyTorch · reinforcement learning (PPO) · Unity simulator · CSC Roihu · Slurm</p>
+          <ul>
+            <li>A network built from the real wiring of a fruit-fly brain (176,422 neurons) learns to steer a simulated car from camera images. 32 simulators in parallel per GPU on CSC’s Roihu supercomputer, 238 recorded experiments. <a href="https://github.com/wycffff/fly-connectome-driving">Code on GitHub</a>.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="head"><h3>Smaller projects</h3></div>
+          <ul>
+            <li><b>Ultrasound 3D</b> – rebuilt a 3D view from a 2D ultrasound scan with a pretrained model, with an interactive viewer.</li>
+            <li><b>Ship tracking</b> – live ship positions on a map and an AI assistant that answers questions about them (MQTT, PostgreSQL, FastAPI).</li>
+          </ul>
         </div>
       </section>
 
-      <section class="resume-section" aria-labelledby="experience">
-        <h2 id="experience">Experience</h2>
-        <div class="entries">
-          <article class="entry">
-            <header><h3>Software Development Intern</h3><span>Sep–Nov 2026</span></header>
-            <p class="affiliation">INSIGHT Lab, Turku University of Applied Sciences</p>
-            <p>Main developer of AI Interview. Prepared deployment and wrote English and Finnish user guides.</p>
-          </article>
-          <article class="entry">
-            <header><h3>AI Development Intern</h3><span>May–Jul 2026</span></header>
-            <p class="affiliation">CoRe research group, Turku University of Applied Sciences</p>
-            <p>Built the weld traceability assistant and a tool that uses extracted pipe networks to guide 3D reconstruction from 2D drawings.</p>
-          </article>
-          <article class="entry">
-            <header><h3>Founder and Managing Director</h3><span>2013–2026</span></header>
-            <p class="affiliation">Independent supply and catering business</p>
-            <p>Ran a supply business and later led operations for a school cafeteria serving about 1,300 students, managing staff, suppliers, budgets, and food safety.</p>
-          </article>
+      <section aria-labelledby="h-experience">
+        <h2 id="h-experience">Experience</h2>
+        <div class="item">
+          <div class="head"><h3>Software Development Intern <small>· INSIGHT Lab, Turku UAS</small></h3><span class="date">Sep – Nov 2026</span></div>
+          <p>Main developer of AI Interview: architecture, deployment and English and Finnish user guides.</p>
         </div>
-      </section>
-
-      <section class="resume-section" aria-labelledby="education">
-        <h2 id="education">Education</h2>
-        <div class="entries">
-          <article class="entry">
-            <header><h3>BEng, Information and Communication Technology</h3><span>2023–Dec 2026 (expected)</span></header>
-            <p>Turku University of Applied Sciences · Data Engineering and AI</p>
-          </article>
-          <article class="entry">
-            <header><h3>BA, Broadcasting and Television Directing</h3><span>2010–2014</span></header>
-            <p>Sichuan Conservatory of Music</p>
-          </article>
+        <div class="item">
+          <div class="head"><h3>AI Development Intern <small>· CoRe research group, Turku UAS</small></h3><span class="date">May – Jul 2026</span></div>
+          <p>Built the weld traceability assistant, its Telegram agent and the 2D-to-3D drawing tool.</p>
+        </div>
+        <div class="item">
+          <div class="head"><h3>Founder and Managing Director <small>· own company, Shanxi, China</small></h3><span class="date">2013 – 2026</span></div>
+          <ul>
+            <li>2013–2019: supplied goods to coal mines in Shanxi province.</li>
+            <li>2020–2026: ran a school cafeteria serving about 1,300 students – suppliers, staff, food safety and budget. Kept meals going through the COVID-19 lockdowns and managed the business remotely after moving to Finland.</li>
+          </ul>
         </div>
       </section>
     </main>
-  </div>
+  </article>
   <script>
     const printButton = document.getElementById('print-cv');
     printButton.addEventListener('click', () => window.print());

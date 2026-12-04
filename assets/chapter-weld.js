@@ -1,4 +1,5 @@
 (() => {
+  const T = text => (window.T || (s => s))(text);
   const stage = document.querySelector('#weld-project .weld-workbench');
   if (!stage) return;
 
@@ -160,13 +161,13 @@
       const position = head*total;
       const span = spans.filter(candidate => position>=candidate.start).at(-1);
       measure(span,(position-(span?.start || 0))/((span?.end || 1)-(span?.start || 0)));
-      label('Follow the four straight runs between the fittings.');
+      label(T('Follow the four straight runs between the fittings.'));
     } else if (step === 1) {
       // The reverse pass begins at the same valve and follows every bend.
       head = inspectionPosition(1-cycle); tail = Math.min(1,head+.25);
       memory.setAttribute('d',routePath);
       measure(longest,1);
-      label('The lower return is the longest of the four runs at '+Math.round(longest.length)+' image pixels.');
+      label(T('The lower return is the longest of the four runs at {n} image pixels.').replace('{n}',Math.round(longest.length)));
     } else if (step === 2) {
       points = flux;
       tail = t<1 ? Math.max(0,head-.22) : head-.22;
@@ -175,7 +176,7 @@
       reveal.setAttribute('stroke-dashoffset',1-exposed);
       memory.setAttribute('d',pathData(section(points,0,exposed,120)));
       measure(null);
-      label('FLUX shades the traced pipe to give the 3D model depth cues.');
+      label(T('FLUX shades the traced pipe to give the 3D model depth cues.'));
     } else {
       const degrees = fixedAngle ?? wrap(elapsed/24000)*360;
       const rounded = Math.round(degrees)%360;
@@ -185,7 +186,7 @@
       tail = head-.24;
       memory.setAttribute('d',pathData(points,true));
       measure(null);
-      label('Rotate the TripoSR mesh to compare its bends with the drawing.');
+      label(T('Rotate the TripoSR mesh to compare its bends with the drawing.'));
     }
     let nextTrail = section(points,tail,head,60);
     if (bridge) {
@@ -205,7 +206,7 @@
   function controls() {
     play.hidden = !canMove();
     play.dataset.playing = String(playing);
-    play.textContent = playing ? 'Pause inspection' : 'Play inspection';
+    play.textContent = T(playing ? 'Pause inspection' : 'Play inspection');
   }
   function select(index,manual=false) {
     if (manual) autoAdvance = index===0;
@@ -275,5 +276,6 @@
   }
   document.addEventListener('visibilitychange',schedule);
   document.addEventListener('portfolio:motion',syncMotion);
+  document.addEventListener('portfolio:lang',() => {controls(); render();});
   motion.addEventListener('change',syncMotion);
 })();
