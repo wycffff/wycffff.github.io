@@ -160,13 +160,13 @@
       const position = head*total;
       const span = spans.filter(candidate => position>=candidate.start).at(-1);
       measure(span,(position-(span?.start || 0))/((span?.end || 1)-(span?.start || 0)));
-      label('The probe compares pipe spans in source-image pixels.');
+      label('Follow the four straight runs between the fittings.');
     } else if (step === 1) {
       // The reverse pass begins at the same valve and follows every bend.
       head = inspectionPosition(1-cycle); tail = Math.min(1,head+.25);
       memory.setAttribute('d',routePath);
       measure(longest,1);
-      label('The lower return measures '+Math.round(longest.length)+' source pixels, the longest span on this route.');
+      label('The lower return is the longest of the four runs at '+Math.round(longest.length)+' image pixels.');
     } else if (step === 2) {
       points = flux;
       tail = t<1 ? Math.max(0,head-.22) : head-.22;
@@ -175,7 +175,7 @@
       reveal.setAttribute('stroke-dashoffset',1-exposed);
       memory.setAttribute('d',pathData(section(points,0,exposed,120)));
       measure(null);
-      label('FLUX gives the traced pipe a surface, fittings and depth.');
+      label('FLUX shades the traced pipe to give the 3D model depth cues.');
     } else {
       const degrees = fixedAngle ?? wrap(elapsed/24000)*360;
       const rounded = Math.round(degrees)%360;
@@ -185,7 +185,7 @@
       tail = head-.24;
       memory.setAttribute('d',pathData(points,true));
       measure(null);
-      label('Rotate the TripoSR mesh to inspect its bends and fittings.');
+      label('Rotate the TripoSR mesh to compare its bends with the drawing.');
     }
     let nextTrail = section(points,tail,head,60);
     if (bridge) {

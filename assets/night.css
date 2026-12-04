@@ -440,3 +440,44 @@ details summary {color:var(--ink)}
   .tech-row li {font-size:.66rem;padding:.3rem .45rem}
   .intro-alias {font-size:clamp(1.3rem,5.6vw,1.7rem)}
 }
+@media (orientation:portrait) and (max-width:760px) and (max-height:650px),
+       (orientation:landscape) and (max-height:520px) {
+  :is(.weld-chapter,.interview-chapter) .tech-row {gap:.22rem .32rem;margin:.4rem 0 .2rem}
+  :is(.weld-chapter,.interview-chapter) .tech-row li {font-size:.68rem;padding:.13rem .32rem}
+}
+@media (orientation:portrait) and (max-width:760px) and (max-height:650px) {
+  #interview {padding-block:4px}
+  .weld-chapter .weld-paper {width:100%;height:clamp(116px,23svh,148px);aspect-ratio:auto}
+  .weld-chapter .weld-caption {font-size:.85rem}
+  .interview-chapter .research-layout {gap:.15rem}
+  .interview-chapter .research-notes {margin-top:0}
+  .interview-chapter .interview-page {padding:.37rem .65rem;grid-template-rows:auto 1.25rem auto}
+  .interview-chapter .interview-app-head {padding-block:.32rem}
+}
+@media (orientation:landscape) and (max-height:520px) {
+  #weld,#interview {padding-block:5px}
+  .weld-chapter,.interview-chapter .research-layout {
+    display:grid;
+    grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+    align-items:center;
+    gap:.3rem clamp(.8rem,2.5vw,1.7rem);
+  }
+  .weld-chapter {grid-template-areas:"copy demo" "notes demo";padding:0}
+  .weld-chapter .weld-layout {display:contents}
+  .weld-chapter .weld-copy {grid-area:copy;align-self:end}
+  .weld-chapter .weld-notes {grid-area:notes;align-self:start;margin:0}
+  .weld-chapter .weld-notes summary,.interview-chapter .research-notes summary {min-height:31px;font-size:.81rem}
+  .weld-chapter h3,.interview-chapter h3 {font-size:clamp(2rem,4.6vw,3rem);margin:.3rem 0}
+  .interview-chapter h3 em {display:inline}
+  .weld-chapter .weld-copy :is(.weld-lede,.weld-overview),.weld-chapter .weld-title-long {display:none}
+  .weld-chapter .weld-copy .weld-mobile-summary {display:block;margin:0}
+  .weld-chapter .weld-mobile-summary,.interview-chapter .research-lead {max-width:none;font-size:.94rem;line-height:1.32}
+  .weld-chapter .weld-workbench {grid-area:demo;max-width:none}
+  .weld-chapter .weld-paper {height:clamp(105px,calc(100svh - 242px),218px);aspect-ratio:auto}
+  .weld-chapter .weld-worktop {top:0}
+  .weld-chapter .weld-panel {gap:.25rem;padding:.2rem 0 0}
+  .weld-chapter .weld-steps button {min-height:32px;padding:.2rem .05rem;font-size:.79rem}
+  .weld-chapter .weld-caption {min-height:0;font-size:.83rem;line-height:1.28}
+  .weld-chapter .weld-rotation {min-height:24px}
+  .interview-chapter .research-notes {gap:0 .7rem;margin:.25rem 0 0}
+}
