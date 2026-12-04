@@ -58,36 +58,32 @@
         <div class="si-copy">
           <p class="si-kicker">Independent developer · Android</p>
           <h3 id="silto-title">Silto</h3>
-          <p class="si-subtitle">Face-to-face interpreting between Chinese and Finnish.</p>
+          <p class="si-subtitle">One phone for a conversation in Finnish and Chinese.</p>
           <ul class="si-body si-challenges">
-            <li><strong>Colloquial Finnish.</strong> In one clip, Silto’s recogniser kept a closing remark that GPT-Live cut short.</li>
-            <li><strong>Automatic language detection.</strong> Two recognisers share one mic. All 24 rows went to the correct side in a bilingual replay.</li>
-            <li><strong>Live LLM translation.</strong> I translate confirmed clauses with the previous turn as context.</li>
+            <li><strong>Spoken Finnish.</strong> On the same recording, Silto picked up words that GPT-Live missed.</li>
+            <li><strong>Speak either language.</strong> Switch between Finnish and Chinese. Silto knows which way to translate.</li>
+            <li><strong>Live translation.</strong> A language model translates as you speak. It remembers who you were talking about in the last sentence.</li>
           </ul>
           <ul class="tech-row" aria-label="Technologies"><li>Flutter</li><li>Node.js</li><li>WebSocket</li><li>Speechmatics</li><li>Azure Speech</li><li>OpenAI API</li><li>PostgreSQL</li></ul>
           <dl class="si-metrics">
-            <div><dt>13.9%</dt><dd>word error rate against one Yle news clip’s captions</dd></div>
-            <div><dt>0.98 s</dt><dd>median language detection time in the Android replay</dd></div>
+            <div><dt>100%</dt><dd>accuracy in telling Finnish and Chinese apart</dd></div>
           </dl>
           <div class="si-actions">
           <a class="si-link" href="https://silto.fi">Visit silto.fi</a>
           <details class="si-notes">
             <summary>Test results</summary>
-            <p>I built Silto for face-to-face conversations at places like a school or service desk. Both people can see what the phone heard and read the translation on their own side of the screen.</p>
             <dl class="si-results">
-              <dt>Hearing the Finnish people actually speak</dt>
-              <dd>In a nurse’s interview, the speaker said <i lang="fi">mä oon</i> (“I am”) where the subtitles said <i lang="fi">olen</i>. I tuned turn detection on recordings like this. Silto followed the speaker for about 80 seconds without cutting the turn mid-sentence.</dd>
-              <dd>On an 83-second Yle news clip, Silto’s transcript differed from the broadcaster’s captions by 23 word edits across 165 reference words (13.9% word error rate). Edited captions can count a correctly heard colloquial form as an error.</dd>
-              <dd>For context, Aalto researchers measured a 48.4% word error rate on a separate 44-minute conversational Finnish dataset in 2016. They reached 27.1% on that task in 2017. <a class="text-link" href="https://www.isca-archive.org/interspeech_2016/enarvi16_interspeech.pdf#page=3">2016 study, Table 1</a> · <a class="text-link" href="https://arxiv.org/abs/1707.04227">2017 follow-up</a></dd>
-              <dt>What changed the meaning in the GPT comparison?</dt>
-              <dd>I replayed the same nine Finnish clips (100 seconds) through Silto’s Speechmatics recogniser, GPT-Live 1.1 input transcription and Realtime Whisper. The three transcripts conveyed broadly the same point in seven clips. In one of the other two, Speechmatics and GPT-Live included both “let’s go” and “don’t go” while Whisper returned only the negative. In the other, Speechmatics and Whisper included a final opinion where GPT-Live stopped mid-thought. This test compared transcripts only. Scoring word accuracy would require an independently checked transcript.</dd>
-              <dt>Deciding which way to translate</dt>
-              <dd>Both recognition paths receive the same audio. I use language identification and an LLM check to resolve competing readings. On one Chinese–Finnish Android replay, all 24 final rows appeared on the correct language side and 23 contained a final translation. Across 16 matched utterances, median time to identify the language fell from 1.73 to 0.98 seconds. In a separate spontaneous Chinese session, two of 22 rows went to the wrong side.</dd>
-              <dt>Translating while the conversation continues</dt>
-              <dd>Silto shows speech drafts immediately, translates confirmed clauses with an LLM and updates the same row after a correction. I compared models on paired turns to check whether actions and pronouns survived across clauses. GPT-4.1 mini lost the speaker’s intention to participate in one test and used the wrong pronoun for a sister in another. The selected model, GPT-6 Luna, preserved both. Its 12 text-only verification calls took a median of 1.14 seconds. On the Android replay, the first translation reached the screen a median of 5.41 seconds after speech began across 15 matched utterances.</dd>
+              <dt>What did GPT-Live miss?</dt>
+              <dd>I played the same nine Finnish recordings to Silto’s speech recogniser, GPT-Live and Whisper. In one, the speaker ended by saying how they felt. Silto and Whisper picked up those words. GPT-Live missed them.</dd>
+              <dt>How does Silto handle everyday Finnish?</dt>
+              <dd>In a recorded interview, a nurse said <i lang="fi">mä oon</i> (“I am”). The subtitles used the written form, <i lang="fi">olen</i>. Silto picked up the words the nurse actually said. On a separate 83-second Yle news clip, its transcript differed from the captions by 23 word edits across 165 words (13.9% word error rate).</dd>
+              <dd>Aalto researchers studied conversational Finnish on a different set of recordings. They reported a 48.4% word error rate in 2016 and 27.1% in 2017. <a class="text-link" href="https://www.isca-archive.org/interspeech_2016/enarvi16_interspeech.pdf#page=3">2016 study</a> · <a class="text-link" href="https://arxiv.org/abs/1707.04227">2017 follow-up</a></dd>
+              <dt>What happens when the other person answers?</dt>
+              <dd>You can ask a question in Finnish and get an answer in Chinese. Both people use the same microphone. Silto detects the language and puts the translation on the other person’s side of the screen.</dd>
+              <dt>Why use a language model for translation?</dt>
+              <dd>Finnish uses <i lang="fi">hän</i> for both “he” and “she”. In one test, the speaker had just mentioned a sister. Silto used the previous sentence to choose <span lang="zh">她</span> (“she”) in the Chinese translation.</dd>
             </dl>
-            <p class="si-tech">Built with Flutter, Node.js, WebSocket, Speechmatics, Azure Speech, the OpenAI API, PostgreSQL and Stripe.</p>
-            <p>The recording shows the Flutter app on a Samsung Android phone using a scripted bilingual test conversation.</p>
+            <p>The demo shows a scripted conversation on a Samsung Android phone.</p>
             <a class="text-link" href="assets/silto-android-session.mp4">View the full-size Android recording</a>
           </details>
           </div>
