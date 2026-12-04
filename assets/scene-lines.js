@@ -158,6 +158,7 @@
   careerGlow.setAttribute('d', career.getAttribute('d'));
   const careerTip = document.querySelector('.career-tip');
   const dates = [...document.querySelectorAll('.career-trace li')];
+  const careerBox = career.ownerSVGElement.viewBox.baseVal;
   const careerLength = career.getTotalLength();
   career.style.strokeDasharray = String(careerLength);
   function about(time) {
@@ -169,7 +170,8 @@
     careerGlow.style.strokeDashoffset = String(7 - position * 100);
     const p = career.getPointAtLength(careerLength * position);
     mark(careerTip, p);
-    dates.forEach((date, i) => date.toggleAttribute('data-lit', Math.abs(p.y - (50 + i * 100)) < 45));
+    const row = Math.min(dates.length - 1, Math.floor((p.y - careerBox.y) / careerBox.height * dates.length));
+    dates.forEach((date, i) => date.toggleAttribute('data-lit', i === row));
   }
 
   const signature = document.querySelector('.invite-signature');

@@ -23,6 +23,14 @@
   font-size: 1rem;
   line-height: 1.55;
 }
+.silto-chapter .si-challenges {
+  display: grid;
+  gap: .45em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.si-challenges strong { color: var(--ink); font-weight: 650; }
 .silto-chapter .si-metrics {
   display: flex;
   gap: clamp(1.5rem, 3vw, 3rem);
@@ -45,6 +53,7 @@
 .silto-chapter .si-notes dl { margin: .4rem 0 .8rem; }
 .silto-chapter .si-notes dt { margin-top: .8rem; font-weight: 650; }
 .silto-chapter .si-notes dd { margin: .2rem 0 0; }
+.si-results dd + dd { margin-top: .65rem; }
 .silto-chapter .si-tech { padding: .3rem 0 .7rem; font: .85rem/1.7 var(--mono); color: var(--muted); }
 .silto-chapter .si-link {
   display: inline-flex;

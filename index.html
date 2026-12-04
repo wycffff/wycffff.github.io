@@ -58,29 +58,35 @@
         <div class="si-copy">
           <p class="si-kicker">Independent developer · Android</p>
           <h3 id="silto-title">Silto</h3>
-          <p class="si-subtitle">One phone between two people speaking Chinese and Finnish.</p>
-          <p class="si-body">I separated live speech drafts from confirmed sentences so the translation stays steady as each person reads.</p>
+          <p class="si-subtitle">Face-to-face interpreting between Chinese and Finnish.</p>
+          <ul class="si-body si-challenges">
+            <li><strong>Colloquial Finnish.</strong> In one clip, Silto’s recogniser kept a closing remark that GPT-Live cut short.</li>
+            <li><strong>Automatic language detection.</strong> Two recognisers share one mic. All 24 rows went to the correct side in a bilingual replay.</li>
+            <li><strong>Live LLM translation.</strong> I translate confirmed clauses with the previous turn as context.</li>
+          </ul>
           <ul class="tech-row" aria-label="Technologies"><li>Flutter</li><li>Node.js</li><li>WebSocket</li><li>Speechmatics</li><li>Azure Speech</li><li>OpenAI API</li><li>PostgreSQL</li></ul>
           <dl class="si-metrics">
-            <div><dt>≈ 1 s</dt><dd>median translation time</dd></div>
-            <div><dt>500+</dt><dd>pipeline tests</dd></div>
+            <div><dt>13.9%</dt><dd>word error rate against one Yle news clip’s captions</dd></div>
+            <div><dt>0.98 s</dt><dd>median language detection time in the Android replay</dd></div>
           </dl>
           <div class="si-actions">
           <a class="si-link" href="https://silto.fi">Visit silto.fi</a>
           <details class="si-notes">
-            <summary>Engineering notes</summary>
-            <p>I designed and built the app, speech pipeline and service. At a school, clinic or service desk, two people can share one phone. Each speaks their own language and reads the other person’s words on their side of the screen.</p>
-            <dl>
-              <dt>Finding the end of a thought</dt>
-              <dd>Spoken Finnish can run several sentences together. Chinese has no spaces to mark word boundaries. I tuned turn detection on Finnish recordings and used Unicode segmentation for Chinese so the translator receives complete thoughts.</dd>
-              <dt>Recognising either speaker</dt>
-              <dd>I compared speech engines on real Finnish recordings, including colloquial speech. I chose Speechmatics’ real-time medical model and simplified language detection from three layers to two, using Azure language identification and an LLM check.</dd>
-              <dt>Stable text while people talk</dt>
-              <dd>The app shows drafts as people speak. It sends confirmed text to the translator and replaces earlier lines when a late correction arrives.</dd>
-              <dt>Checking the details</dt>
-              <dd>A medical test set covers negations, numbers, doses and units. I used those results to choose the translation model.</dd>
+            <summary>Test results</summary>
+            <p>I built Silto for face-to-face conversations at places like a school or service desk. Both people can see what the phone heard and read the translation on their own side of the screen.</p>
+            <dl class="si-results">
+              <dt>Hearing the Finnish people actually speak</dt>
+              <dd>In a nurse’s interview, the speaker said <i lang="fi">mä oon</i> (“I am”) where the subtitles said <i lang="fi">olen</i>. I tuned turn detection on recordings like this. Silto followed the speaker for about 80 seconds without cutting the turn mid-sentence.</dd>
+              <dd>On an 83-second Yle news clip, Silto’s transcript differed from the broadcaster’s captions by 23 word edits across 165 reference words (13.9% word error rate). Edited captions can count a correctly heard colloquial form as an error.</dd>
+              <dd>For context, Aalto researchers measured a 48.4% word error rate on a separate 44-minute conversational Finnish dataset in 2016. They reached 27.1% on that task in 2017. <a class="text-link" href="https://www.isca-archive.org/interspeech_2016/enarvi16_interspeech.pdf#page=3">2016 study, Table 1</a> · <a class="text-link" href="https://arxiv.org/abs/1707.04227">2017 follow-up</a></dd>
+              <dt>What changed the meaning in the GPT comparison?</dt>
+              <dd>I replayed the same nine Finnish clips (100 seconds) through Silto’s Speechmatics recogniser, GPT-Live 1.1 input transcription and Realtime Whisper. The three transcripts conveyed broadly the same point in seven clips. In one of the other two, Speechmatics and GPT-Live included both “let’s go” and “don’t go” while Whisper returned only the negative. In the other, Speechmatics and Whisper included a final opinion where GPT-Live stopped mid-thought. This test compared transcripts only. Scoring word accuracy would require an independently checked transcript.</dd>
+              <dt>Deciding which way to translate</dt>
+              <dd>Both recognition paths receive the same audio. I use language identification and an LLM check to resolve competing readings. On one Chinese–Finnish Android replay, all 24 final rows appeared on the correct language side and 23 contained a final translation. Across 16 matched utterances, median time to identify the language fell from 1.73 to 0.98 seconds. In a separate spontaneous Chinese session, two of 22 rows went to the wrong side.</dd>
+              <dt>Translating while the conversation continues</dt>
+              <dd>Silto shows speech drafts immediately, translates confirmed clauses with an LLM and updates the same row after a correction. I compared models on paired turns to check whether actions and pronouns survived across clauses. GPT-4.1 mini lost the speaker’s intention to participate in one test and used the wrong pronoun for a sister in another. The selected model, GPT-6 Luna, preserved both. Its 12 text-only verification calls took a median of 1.14 seconds. On the Android replay, the first translation reached the screen a median of 5.41 seconds after speech began across 15 matched utterances.</dd>
             </dl>
-            <p class="si-tech">Payments: Stripe.</p>
+            <p class="si-tech">Built with Flutter, Node.js, WebSocket, Speechmatics, Azure Speech, the OpenAI API, PostgreSQL and Stripe.</p>
             <p>The recording shows the Flutter app on a Samsung Android phone using a scripted bilingual test conversation.</p>
             <a class="text-link" href="assets/silto-android-session.mp4">View the full-size Android recording</a>
           </details>
@@ -296,11 +302,16 @@
   <section class="deck-scene about-scene" id="about" data-title="About" aria-labelledby="about-title">
     <div class="page-inner wrap about-layout"><div class="scene-copy"><p class="scene-kicker">About me</p><h2 id="about-title">Based in <em>Turku.</em></h2>
     <p class="about-lead">I ran my own business for ten years. Now I build the AI tools I wish I’d had then.</p>
-    <p class="about-story">I finish my ICT degree at Turku UAS in December 2026. Outside work, I fish and follow TPS as a season-ticket holder.</p><a class="text-link" href="cv.html">Education and experience</a></div>
-    <div class="career-trace"><svg viewBox="0 0 100 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <path class="career-guide"/><path class="career-ink" data-scene-line d="M50 0C50 14 29 13 27 25L19 41Q22 48 29 42Q35 50 42 42Q49 50 56 42Q63 50 70 42Q77 49 81 41L71 25H27V71H43V53H58V71H74V44C74 73 52 79 52 100V131Q38 122 20 123V154Q38 154 52 163Q68 153 85 154V123Q68 121 52 131V163C52 190 49 195 49 222H29Q25 222 25 226V252H76V226Q76 222 72 222H49H29Q25 222 25 226V252L17 263Q16 266 21 266H81Q85 266 84 263L76 252H48C48 272 50 275 50 300"/>
+    <p class="about-story">Outside work, I fish and follow TPS as a season-ticket holder.</p><a class="text-link" href="cv.html#education">Education and experience</a></div>
+    <div class="career-trace"><svg viewBox="0 -100 100 400" preserveAspectRatio="none" aria-hidden="true">
+      <path class="career-guide"/><path class="career-ink" data-scene-line d="M50 -100V-76L16 -61L50 -46L84 -61L50 -76L16 -61L31 -54V-42Q50 -31 69 -42V-54L84 -61V-45C84 -28 50 -30 50 0C50 14 29 13 27 25L19 41Q22 48 29 42Q35 50 42 42Q49 50 56 42Q63 50 70 42Q77 49 81 41L71 25H27V71H43V53H58V71H74V44C74 73 52 79 52 100V131Q38 122 20 123V154Q38 154 52 163Q68 153 85 154V123Q68 121 52 131V163C52 190 49 195 49 222H29Q25 222 25 226V252H76V226Q76 222 72 222H49H29Q25 222 25 226V252L17 263Q16 266 21 266H81Q85 266 84 263L76 252H48C48 272 50 275 50 300"/>
       <path class="career-glow" pathLength="100"/><circle class="career-tip" r="3.4" cx="50" cy="250"/></svg>
-    <ol><li><span>2013</span>Founded a business</li><li><span>2023</span>Began ICT studies in Turku</li><li><span>2026</span>Built applied AI tools at CoRe and INSIGHT Lab</li></ol></div>
+    <ol aria-label="Education and work milestones">
+      <li><span>2010–2014 · Graduated</span>BA in Broadcasting and Television Directing<small>Sichuan Conservatory of Music</small></li>
+      <li><span>2013</span>Founded a business</li>
+      <li><span>2023–Dec 2026 (expected)</span>BEng in ICT<small>Turku University of Applied Sciences</small></li>
+      <li><span>2026</span>Built applied AI tools at CoRe and INSIGHT Lab</li>
+    </ol></div>
     </div>
   </section>
   <section class="deck-scene contact-scene" id="contact" data-title="Contact" aria-labelledby="contact-title">
