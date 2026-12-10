@@ -89,7 +89,7 @@
     'th.n2': 'Opinnäytetyössäni Turun AMK:ssa koulutin ohjausmalleja PyTorchilla ja PPO:lla CSC:n Roihu-supertietokoneella ja ajoitin työt Slurmilla. Vertailin malleja samoilla lähtöpaikoilla: tiellä pysymistä, palautumista ja vakautta. Loppuvertailussa kumpikaan malli ei ajanut normaalia reittiä loppuun, ja liikepalaute heikensi etenemistä hieman jokaisella tieparilla.',
     'th.results': 'Katso vertailun tulokset',
     'th.n3': 'R38-ajon viimeiset sekunnit tiellä 28 yhdistävät jokaisen tallennetun Unity-kamerakuvan mallin sen hetken lukemiin. Sininen silmukka kuljettaa näytteitä kirkkaussyötteistä ja hermovasteista etumerkilliseen ohjauskomentoon. Simulaattori kirjaa myös, kun auto lähtee tieltä.',
-    'th.drive': 'Koko tallennettu ajo',
+    'th.drive': 'Opinnäytetyön sivu',
     'th.l1': '<b>1</b> Kamera <i>160 × 98 px</i>', 'th.l2': '<b>2</b> Verkkosilmä <i>817 näytettä</i>',
     'th.l3': '<b>3</b> Kärpäsen hermosto <i>176 422 neuronia</i>', 'th.l4': 'Ohjaus',
     'th.run': 'Tallennettu ajo · tie 28', 'th.replay': 'Toisto', 'th.left': 'vasen', 'th.right': 'oikea',
