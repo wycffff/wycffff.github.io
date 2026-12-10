@@ -1,164 +1,247 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Résumé of Yechuan Wei, software developer in Turku building applied AI: a Chinese–Finnish interpreter app, an AI that reads engineering drawings and a voice interview platform.">
-  <meta name="theme-color" content="#f7f6f1">
-  <title>Résumé | Yechuan Wei</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/cv.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CV of Yechuan Wei, junior software developer in Turku building applied AI products end to end.">
+<title>CV | Yechuan Wei</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1c2530;
+    --muted: #5d6874;
+    --accent: #1f4e6b;
+    --accent-soft: #dce6ee;
+    --side: #eef2f5;
+    --rule: #d3dbe2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 9.5pt; line-height: 1.42; color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  b { font-weight: 600; }
+
+  .page {
+    width: 210mm; height: 297mm; overflow: hidden;
+    display: grid; grid-template-columns: 64mm 1fr;
+    break-after: page;
+  }
+  .page:last-child { break-after: auto; }
+
+  /* ---------- sidebar ---------- */
+  .side {
+    background: var(--side);
+    padding: 14mm 7mm 12mm 8mm;
+    border-right: 1.2mm solid var(--accent);
+  }
+  .photo {
+    width: 36mm; height: 45mm; margin: 0 auto 6mm; display: block;
+    border-radius: 3mm; background: #d7e0e8; overflow: hidden;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .side h3 {
+    font-size: 8.2pt; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 4pt; padding-bottom: 2pt;
+    border-bottom: 0.8pt solid var(--rule);
+  }
+  .side section { margin-bottom: 13pt; }
+  .side .row { margin-bottom: 4pt; font-size: 8.7pt; word-break: break-word; }
+  .side .label { display: block; font-size: 7.4pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .side p { margin: 0 0 4pt; font-size: 8.7pt; }
+  .side ul { margin: 0; padding-left: 10pt; font-size: 8.7pt; }
+  .side li { margin-bottom: 2pt; }
+  .voucher {
+    background: #fff; border: 0.8pt solid var(--accent); border-radius: 2mm;
+    padding: 7pt 8pt; font-size: 8.4pt;
+  }
+  .voucher .title { font-weight: 700; color: var(--accent); margin-bottom: 3pt; font-size: 8.8pt; }
+  .voucher table { border-collapse: collapse; width: 100%; margin: 4pt 0; }
+  .voucher td { padding: 1.5pt 0; border-top: 0.6pt solid var(--rule); }
+  .voucher td:last-child { text-align: right; font-weight: 600; }
+  .voucher .small { color: var(--muted); font-size: 7.8pt; margin: 0; }
+  .skill-group { margin-bottom: 6pt; }
+  .skill-group .name { font-weight: 600; font-size: 8.5pt; margin-bottom: 2pt; }
+  .tags { display: flex; flex-wrap: wrap; gap: 2.5pt; }
+  .tags span {
+    background: #fff; border: 0.6pt solid var(--rule); border-radius: 2pt;
+    padding: 0.5pt 4pt; font-size: 7.9pt;
+  }
+  .lang { display: flex; justify-content: space-between; font-size: 8.7pt; margin-bottom: 2pt; }
+  .lang span:last-child { color: var(--muted); }
+
+  /* ---------- main ---------- */
+  .main { padding: 14mm 12mm 12mm 9mm; }
+  .name { font-size: 25pt; font-weight: 600; letter-spacing: 0.05em; line-height: 1.05; margin: 0; }
+  .role { font-size: 11pt; color: var(--accent); margin: 3pt 0 10pt; }
+  .main h2 {
+    font-size: 9pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin: 14pt 0 7pt; padding-bottom: 2pt;
+    border-bottom: 0.8pt solid var(--rule);
+  }
+  .main h2:first-child { margin-top: 0; }
+  .main p { margin: 0 0 4pt; }
+  .item { margin-bottom: 11pt; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  .title { font-weight: 700; font-size: 10.2pt; }
+  .title .sub { font-weight: 400; color: var(--muted); }
+  .date { font-size: 8.4pt; color: var(--muted); white-space: nowrap; }
+  .context { font-size: 8.4pt; color: var(--muted); }
+  .stack { font-size: 8pt; color: var(--accent); margin: 1pt 0 3pt; }
+  .lead {
+    margin: 2pt 0 3pt; padding: 3pt 6pt; background: var(--side);
+    border-left: 2pt solid var(--accent-soft); font-style: italic; color: #34404c;
+  }
+  .main ul { margin: 0; padding-left: 12pt; }
+  .main li { margin: 0 0 1.8pt; }
+  .main li::marker { color: var(--accent); }
+  .profile { font-size: 9.4pt; }
+  .skills-line { margin: 0 0 2.5pt !important; font-size: 8.8pt; }
+
+  .with-shot { display: grid; grid-template-columns: 1fr 30mm; gap: 6pt; align-items: start; }
+  .shot { width: 30mm; border-radius: 2.5mm; border: 0.8pt solid var(--rule); display: block; }
+  .shot-cap, .fig-cap { font-size: 7.4pt; color: var(--muted); text-align: center; margin-top: 2pt; line-height: 1.25; }
+  .figs { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6pt; margin-top: 5pt; align-items: start; }
+  .figs img { width: 100%; display: block; border-radius: 2mm; border: 0.8pt solid var(--rule); }
+  .note { font-size: 8.3pt; color: var(--accent); margin-top: 2pt; }
+  .pipe4{display:grid;grid-template-columns:repeat(4,1fr);gap:5pt;margin-top:4pt}
+  .pipe4 figure{margin:0;border:0.8pt solid var(--rule);border-radius:2mm;padding:3pt;text-align:center;background:#fff}
+  .pipe4 img{height:62pt;max-width:100%;object-fit:contain}
+  .pipe4 figcaption{font-size:7.4pt;color:var(--muted);margin-top:2pt}
+
+  a { color: inherit; text-decoration: none; }
+  .main a, .side .row a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+  @media screen {
+    html, body { background: #e9edf1; }
+    .tools { width: 210mm; max-width: calc(100% - 24px); margin: 16px auto 10px; display: flex; justify-content: space-between; align-items: center; font-size: 10pt; }
+    .tools a { color: var(--muted); }
+    .tools button { font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 16px; padding: 6px 16px; cursor: pointer; }
+    .page { margin: 0 auto 32px; box-shadow: 0 10px 40px -18px rgb(20 40 60 / .45); }
+  }
+  @media screen and (max-width: 820px) {
+    .page { width: auto; height: auto; overflow: visible; margin: 0 12px 24px; display: flex; flex-direction: column; }
+    .side { border-right: 0; border-bottom: 1.2mm solid var(--accent); padding: 22px 18px; }
+    .main { padding: 24px 18px; }
+    .head { flex-direction: column; gap: 0; }
+    .name { font-size: 22pt; }
+  }
+  @media print { .tools { display: none; } }
+</style>
 </head>
 <body>
-  <nav class="tools" aria-label="Résumé actions">
-    <a href="index.html">← Back to portfolio</a>
-    <button id="print-cv" type="button" hidden>Save as PDF</button>
-  </nav>
+<nav class="tools" aria-label="CV actions"><a href="index.html">← Back to portfolio</a><button id="print-cv" type="button" hidden>Save as PDF</button></nav>
+<div class="page">
+  <aside class="side">
+    <div class="photo"><img src="assets/cv-photo.jpg" alt="Yechuan Wei"></div>
 
-  <article class="sheet" aria-labelledby="cv-name">
-    <aside class="side">
-      <section aria-labelledby="h-contact">
-        <h2 id="h-contact">Contact</h2>
-        <p class="row"><span>Location</span>Turku, Finland</p>
-        <p class="row"><span>Email</span><a href="mailto:wycfff@gmail.com">wycfff@gmail.com</a></p>
-        <p class="row"><span>Portfolio</span><a href="https://wycffff.github.io/">wycffff.github.io</a></p>
-        <p class="row"><span>GitHub</span><a href="https://github.com/wycffff">github.com/wycffff</a></p>
-        <p class="row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/yechuan-wei-78a9b0292/">yechuan-wei-78a9b0292</a></p>
-      </section>
+    <section>
+      <h3>Contact</h3>
+      <div class="row"><span class="label">Location</span>Turku, Finland</div>
+      <div class="row"><span class="label">Email</span><a href="mailto:wycfff@gmail.com">wycfff@gmail.com</a></div>
+      <div class="row"><span class="label">Portfolio</span><a href="index.html">wycffff.github.io</a></div>
+      <div class="row"><span class="label">GitHub</span><a href="https://github.com/wycffff">github.com/wycffff</a></div>
+      <div class="row"><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/yechuan-wei-78a9b0292/">linkedin.com/in/yechuan-wei-78a9b0292</a></div>
+    </section>
 
-      <section aria-labelledby="h-available">
-        <h2 id="h-available">Availability</h2>
-        <p>Graduating in <b>December 2026</b>. Available for full-time work from <b>January 2027</b>.</p>
-      </section>
+    <section>
+      <h3>Profile</h3>
+      <p>ICT engineer (Data Engineering and AI), graduating from Turku UAS in <b>December 2026</b>. I build AI products end to end – app, backend, AI integration, deployment and documentation.</p>
+      <p>Ten years of running my own company taught me to start from the customer's problem.</p>
+      <p><b>Available full-time from January 2027.</b></p>
+    </section>
 
-      <section aria-labelledby="h-education">
-        <h2 id="h-education">Education</h2>
-        <div class="edu"><b>BEng, Information and Communication Technology</b><small>Turku University of Applied Sciences</small><small>2023 – Dec 2026 · Data Engineering and AI</small><small>Graduating December 2026</small></div>
-        <div class="edu"><b>BA, Broadcasting and Television Directing</b><small>Sichuan Conservatory of Music</small><small>2010 – 2014</small></div>
-      </section>
+    <section>
+      <h3>Languages</h3>
+      <div class="lang"><span>Chinese</span><span>Native</span></div>
+      <div class="lang"><span>English</span><span>Professional</span></div>
+      <div class="lang"><span>Finnish</span><span>Basic</span></div>
+    </section>
+  </aside>
 
-      <section aria-labelledby="h-lang">
-        <h2 id="h-lang">Languages</h2>
-        <p class="lang"><span>Chinese</span><span>Native</span></p>
-        <p class="lang"><span>English</span><span>Professional</span></p>
-        <p class="lang"><span>Finnish</span><span>Basic</span></p>
-      </section>
+  <main class="main">
+    <h1 class="name">YECHUAN WEI</h1>
+    <div class="role">Junior Software Developer · Applied AI</div>
 
-      <section aria-labelledby="h-skills">
-        <h2 id="h-skills">Skills</h2>
-        <div class="skill"><b>Programming</b><div class="tags"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>Dart</span></div></div>
-        <div class="skill"><b>Backend and data</b><div class="tags"><span>Node.js</span><span>Next.js</span><span>FastAPI</span><span>Flask</span><span>REST APIs</span><span>PostgreSQL</span><span>SQLite</span><span>WebSocket</span><span>MQTT</span></div></div>
-        <div class="skill"><b>AI and speech</b><div class="tags"><span>OpenAI API</span><span>AI agents</span><span>Tool calling</span><span>Ollama</span><span>Vision-language models</span><span>Whisper</span><span>Speechmatics</span><span>Azure Speech</span><span>OCR</span><span>OpenCV</span><span>PyTorch</span></div></div>
-        <div class="skill"><b>Apps and infrastructure</b><div class="tags"><span>Flutter</span><span>Docker</span><span>Kubernetes</span><span>Git</span><span>Azure</span><span>Linux / WSL</span><span>CSC</span></div></div>
-        <div class="skill"><b>Tools</b><div class="tags"><span>Codex</span><span>Claude Code</span><span>VS Code</span></div></div>
-      </section>
+    <h2>Experience</h2>
 
-      <section aria-labelledby="h-life">
-        <h2 id="h-life">Life in Turku</h2>
-        <p>I have lived in Turku for three years and plan to stay. TPS season-ticket holder since I arrived; on free days I go fishing.</p>
-      </section>
-    </aside>
+    <div class="item">
+      <div class="head">
+        <div class="title">Founder and Developer <span class="sub">· silto, own product · <a href="https://silto.fi">silto.fi</a></span></div>
+        <div class="date">Mar 2026 – present</div>
+      </div>
+      <p>Real-time Chinese–Finnish interpreting app (speech in, translation out), designed and built alone: mobile app, backend, payments, testing.</p>
+      <div class="stack">Flutter · Node.js · WebSocket · Azure · Speechmatics · Azure Speech · OpenAI API · PostgreSQL · Stripe</div>
+    </div>
 
-    <main class="main">
-      <header>
-        <h1 class="name" id="cv-name">Yechuan Wei</h1>
-        <p class="role">Software Developer · Applied AI</p>
-        <svg class="wire" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cv-signal"><stop offset="0" stop-color="#0f8f86"/><stop offset="1" stop-color="#2a4fd6"/></linearGradient></defs><path d="M0 7h150c8 0 9-6 13-6s4 12 8 12 4-12 8-12 4 12 8 12 5-6 13-6h200"/></svg>
-      </header>
+    <div class="item">
+      <div class="head">
+        <div class="title">Software Development Intern <span class="sub">· INSIGHT Lab, Turku UAS</span></div>
+        <div class="date">Sep – Nov 2026</div>
+      </div>
+      <p>Main developer of AI Interview, a voice questionnaire SaaS: people answer by speaking, the AI asks follow-ups and writes the report.</p>
+      <div class="stack">Next.js · TypeScript · PostgreSQL · Docker · Kubernetes (CSC Rahti) · Whisper · Ollama · OpenAI API</div>
+    </div>
 
-      <section aria-labelledby="h-profile">
-        <h2 id="h-profile">Profile</h2>
-        <p class="profile">Final-year ICT student in Data Engineering and AI. I build AI applications people actually use: a Chinese–Finnish interpreter app, an assistant that reads engineering drawings, and a voice interview platform. On each one I did the whole job – app, backend, AI, deployment and documentation – and each one started from a problem the existing tools could not solve. Before software, I ran my own business in China for ten years, so I am used to owning results, not just tasks.</p>
-      </section>
+    <div class="item">
+      <div class="head">
+        <div class="title">AI Development Intern <span class="sub">· CoRe research group, Turku UAS</span></div>
+        <div class="date">May – Jul 2026</div>
+      </div>
+      <p>AI assistant that reads piping drawings and tracks every weld; Telegram agent for field records; 2D-to-3D model pipeline.</p>
+      <div class="stack">Python · vision-language models · OCR · OpenCV · OpenAI tool calling · FLUX · TripoSR · SQLite</div>
+    </div>
 
-      <section aria-labelledby="h-projects">
-        <h2 id="h-projects">Selected projects</h2>
+    <div class="item">
+      <div class="head">
+        <div class="title">Founder and Managing Director <span class="sub">· Shanxi Yechuan Industry and Trade Co., Ltd.</span></div>
+        <div class="date">2013 – 2026</div>
+      </div>
+      <p>Ran a school cafeteria for about 1,300 students (2020–2026) and supplied goods to coal mines (2013–2019): suppliers, staff, food safety and budget.</p>
+    </div>
 
-        <div class="item">
-          <div class="head"><h3>Silto <small>– Chinese–Finnish interpreter app</small></h3><span class="date">Mar 2026 – present</span></div>
-          <p class="context">Own product, built alone · <a href="https://silto.fi">silto.fi</a> · Android beta: join <a href="https://groups.google.com/g/silto-testers">silto-testers</a>, then <a href="https://play.google.com/apps/testing/fi.silto.app">install</a></p>
-          <p class="stack">Flutter · Node.js · WebSocket · Speechmatics · Azure Speech · OpenAI API · PostgreSQL · Stripe · Azure</p>
-          <p class="lead">Two people share one phone and each speaks their own language; Silto interprets in about a second – at the doctor’s, at school, at an office counter. Almost no tools exist for this language pair.</p>
-          <ul>
-            <li><b>Everyday Finnish:</b> general models misheard spoken Finnish and cut long turns. I compared engines on real recordings, chose Speechmatics’ real-time medical model and tuned turn detection. On the same recordings, Silto caught words GPT-Live missed.</li>
-            <li><b>Chinese has no spaces:</b> a whole passage looked like one word. Unicode word segmentation now finds sentence boundaries, so the translator always gets complete thoughts.</li>
-            <li><b>Who is speaking:</b> one microphone, two languages, no buttons. I designed a three-layer decision network to get the language direction right every time, then simplified it to two layers (Azure language ID + an LLM check) with the same 100% accuracy.</li>
-            <li><b>Getting details right:</b> a medical test set for negations, numbers, doses and units chose the translation model; 500+ automated tests guard the pipeline. Accounts and Stripe payments included.</li>
-          </ul>
-        </div>
+    <div class="item">
+      <div class="head">
+        <div class="title">Smaller projects</div>
+        <div class="date">2024 – 2026</div>
+      </div>
+      <p>Ultrasound 2D-to-3D viewer · live ship tracking with an AI assistant</p>
+      <div class="stack">PyTorch · MQTT · PostgreSQL · FastAPI</div>
+    </div>
 
-        <div class="item">
-          <div class="head"><h3>Weld agent <small>– AI that reads engineering drawings</small></h3><span class="date">May – Jul 2026</span></div>
-          <p class="context">Internship · CoRe research group, Turku UAS</p>
-          <p class="stack">Python · vision-language models (Qwen-VL, GPT) · OpenAI tool calling · OCR · OpenCV · FLUX · TripoSR · Telegram · SQLite</p>
-          <p class="lead">Finds every weld on a piping drawing and keeps its history from fabrication to inspection.</p>
-          <ul>
-            <li><b>No two drawings are alike:</b> every factory draws its own way, and vision models – even GPT-5.5 – missed welds on unseen drawings. I extract the pipe network as a graph, which looks the same in every style; welds sit where its parts meet. It found every weld and drawing number on our test drawings.</li>
-            <li><b>2D → 3D:</b> image-to-3D models learn from photos, so thin black lines meant nothing to them. I worked back from what they need: the traced route guides FLUX to draw a shaded image, and TripoSR builds a model you can turn next to the drawing.</li>
-            <li><b>Field use:</b> a Telegram agent (OpenAI tool calling) records welds, welders, inspections and photos by chat.</li>
-          </ul>
-          <div class="pipeline">
-            <figure><img src="assets/weld-1-drawing.webp" alt="Piping drawing"><figcaption>1 · Drawing</figcaption></figure>
-            <figure><img src="assets/weld-2-topology.webp" alt="Extracted pipe network"><figcaption>2 · Pipe network</figcaption></figure>
-            <figure><img src="assets/weld-4-intermediate.webp" alt="Shaded intermediate image"><figcaption>3 · Shaded image</figcaption></figure>
-            <figure><img src="assets/weld-5-mesh.webp" alt="3D model"><figcaption>4 · 3D model</figcaption></figure>
-          </div>
-        </div>
+    <h2>Education</h2>
 
-        <div class="item">
-          <div class="head"><h3>AI Interview <small>– voice questionnaire platform</small></h3><span class="date">Sep – Nov 2026</span></div>
-          <p class="context">Internship · INSIGHT Lab, Turku UAS · main developer · <a href="index.html#interview">product video</a></p>
-          <p class="stack">Next.js · TypeScript · PostgreSQL · Docker · Kubernetes · Whisper · Ollama · OpenAI API</p>
-          <p class="lead">People answer by speaking; the AI notices what is missing, asks a follow-up and writes the report. I took it from a research demo to a product an organisation can run on its own servers.</p>
-          <ul>
-            <li><b>Runs anywhere:</b> fully local AI (Whisper, Ollama) or cloud APIs; own server, a laptop or Kubernetes (CSC Rahti); one-command install.</li>
-            <li><b>AI that asks within limits:</b> staff set the purpose and up to two follow-ups per question; broken AI output is caught and repaired, so no answer is lost.</li>
-            <li><b>Built for organisations:</b> staff roles, versioned questionnaires, invitation links and QR codes, PDF / Word / JSON reports, crash-safe background jobs, retention and deletion.</li>
-            <li>Full manuals in English and Finnish. The project owner plans production deployment.</li>
-          </ul>
-        </div>
+    <div class="item">
+      <div class="head">
+        <div class="title">BEng, Information and Communication Technology <span class="sub">· Turku UAS</span></div>
+        <div class="date">2023 – Dec 2026</div>
+      </div>
+      <p>Data Engineering and AI. Thesis: a neural network built from a fruit-fly brain learns to drive a simulated car with reinforcement learning.</p>
+      <div class="stack">Python · PyTorch · PPO · Unity · CSC Roihu supercomputer · Slurm</div>
+    </div>
 
-        <div class="item">
-          <div class="head"><h3>Bachelor’s thesis <small>– a fruit-fly brain that drives a car</small></h3><span class="date">2026</span></div>
-          <p class="stack">Python · PyTorch · reinforcement learning (PPO) · Unity simulator · CSC Roihu · Slurm</p>
-          <ul>
-            <li>A network built from the real wiring of a fruit-fly brain (176,422 neurons) learns to steer a simulated car from camera images. 32 simulators in parallel per GPU on CSC’s Roihu supercomputer, 238 recorded experiments. <a href="https://github.com/wycffff/fly-connectome-driving">Code on GitHub</a>.</li>
-          </ul>
-        </div>
+    <div class="item">
+      <div class="head">
+        <div class="title">BA, Broadcasting and Television Directing <span class="sub">· Sichuan Conservatory of Music</span></div>
+        <div class="date">2010 – 2014</div>
+      </div>
+    </div>
 
-        <div class="item">
-          <div class="head"><h3>Smaller projects</h3></div>
-          <ul>
-            <li><b>Ultrasound 3D</b> – rebuilt a 3D view from a 2D ultrasound scan with a pretrained model, with an interactive viewer.</li>
-            <li><b>Ship tracking</b> – live ship positions on a map and an AI assistant that answers questions about them (MQTT, PostgreSQL, FastAPI).</li>
-          </ul>
-        </div>
-      </section>
+    <h2>Skills</h2>
+    <p class="skills-line"><b>Languages:</b> Python, TypeScript, JavaScript, SQL, Dart &nbsp;·&nbsp; <b>Backend and data:</b> Node.js, Next.js, FastAPI, REST, WebSocket, PostgreSQL, SQLite</p>
+    <p class="skills-line"><b>AI:</b> LLM apps and agents (OpenAI API, tool calling, Ollama), vision-language models, OCR, OpenCV, speech (Whisper, Azure Speech), PyTorch</p>
+    <p class="skills-line"><b>Infrastructure:</b> Docker, Kubernetes (CSC Rahti), Azure, Linux, Git &nbsp;·&nbsp; <b>Daily tools:</b> Claude Code, Codex</p>
 
-      <section aria-labelledby="h-experience">
-        <h2 id="h-experience">Experience</h2>
-        <div class="item">
-          <div class="head"><h3>Software Development Intern <small>· INSIGHT Lab, Turku UAS</small></h3><span class="date">Sep – Nov 2026</span></div>
-          <p>Main developer of AI Interview: architecture, deployment and English and Finnish user guides.</p>
-        </div>
-        <div class="item">
-          <div class="head"><h3>AI Development Intern <small>· CoRe research group, Turku UAS</small></h3><span class="date">May – Jul 2026</span></div>
-          <p>Built the weld traceability assistant, its Telegram agent and the 2D-to-3D drawing tool.</p>
-        </div>
-        <div class="item">
-          <div class="head"><h3>Founder and Managing Director <small>· own company, Shanxi, China</small></h3><span class="date">2013 – 2026</span></div>
-          <ul>
-            <li>2013–2019: supplied goods to coal mines in Shanxi province.</li>
-            <li>2020–2026: ran a school cafeteria serving about 1,300 students – suppliers, staff, food safety and budget. Kept meals going through the COVID-19 lockdowns and managed the business remotely after moving to Finland.</li>
-          </ul>
-        </div>
-      </section>
-    </main>
-  </article>
-  <script>
-    const printButton = document.getElementById('print-cv');
-    printButton.addEventListener('click', () => window.print());
-    printButton.hidden = false;
-  </script>
+    <p class="note">Demos, videos and project details: <a href="index.html">wycffff.github.io</a></p>
+  </main>
+</div>
+<script>
+  const printButton = document.getElementById('print-cv');
+  printButton.addEventListener('click', () => window.print());
+  printButton.hidden = false;
+</script>
 </body>
 </html>
