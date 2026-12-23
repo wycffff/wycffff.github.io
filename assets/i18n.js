@@ -113,7 +113,7 @@
     'ab.t4': '<span>2026</span>Tekoälytyökaluja CoRe-ryhmässä ja INSIGHT Labissa',
 
     // Contact
-    'co.kicker': 'Turku · Käytettävissä tammikuusta 2027',
+    'co.kicker': 'Turku · Käytettävissä heti',
     'co.title': 'Jutellaan.',
     'co.text': 'Onko sinulla mielessä tehtävä? Kuulisin siitä mielelläni. Suomeni on vielä perustasolla, joten voimme jutella myös englanniksi.'
   };
