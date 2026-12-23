@@ -11,6 +11,8 @@
     'intro.alias': '<span class="w">Voit</span> <span class="w">kutsua</span> <span class="w">minua</span> <em class="w">Willeksi.</em>',
     'intro.message': 'Rakennan tekoälytyökaluja keskusteluihin yli kielirajojen,<br class="wide-break"> teknisten piirustusten lukemiseen ja puhehaastatteluihin.',
     'intro.explore': 'Katso työni', 'intro.cv': 'Katso CV (englanniksi)',
+    'intro.w1': 'Suomi–kiina-tulkki', 'intro.w2t': 'Hitsausagentti', 'intro.w2': 'Lukee putkipiirustuksia',
+    'intro.w3': 'Kyselyt puhumalla', 'intro.w4t': 'Opinnäytetyö', 'intro.w4': 'Kärpäsen aivot ohjaavat autoa',
 
     // Silto
     'si.kicker': 'Oma tuote · Android · tehty yksin',
@@ -114,7 +116,7 @@
 
     // Contact
     'co.kicker': 'Turku · Käytettävissä heti',
-    'co.title': 'Jutellaan.',
+    'co.title': 'Jutellaan.', 'co.cv': 'CV (englanniksi)',
     'co.text': 'Onko sinulla mielessä tehtävä? Kuulisin siitä mielelläni. Suomeni on vielä perustasolla, joten voimme jutella myös englanniksi.'
   };
 

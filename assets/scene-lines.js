@@ -23,12 +23,13 @@
   const strands = [[.79, 1.9, 1.18], [1.12, 3.6, .86], [.6, 5.1, 1.42], [1, 0, 1]];
   // The line says each word: a burst of voice, then the word surfaces above it.
   let words = [...document.querySelectorAll('.intro-scene .w')];
+  const tempo = .6;
   const schedule = [
     {at: 1.02, len: .18, gain: .8}, {at: 1.3, len: .2, gain: .9},
     {at: 1.68, len: .2, gain: 1.05}, {at: 1.98, len: .42, gain: 1.25, syllables: 2},
     {at: 2.74, len: .12, gain: .55}, {at: 2.9, len: .12, gain: .55}, {at: 3.06, len: .14, gain: .6},
     {at: 3.22, len: .12, gain: .55}, {at: 3.42, len: .4, gain: 1.15, syllables: 2}
-  ];
+  ].map(w => ({...w, at: w.at * tempo, len: w.len * tempo}));
   // A shorter sentence keeps the opening beats and the long final name.
   const fitSpeech = () => words.length >= schedule.length ? schedule.slice() : [...schedule.slice(0, words.length - 1), schedule.at(-1)];
   let spoken = fitSpeech();
@@ -40,7 +41,14 @@
     document.querySelector('.sample-in').textContent = T(examples[i].input);
     document.querySelector('.sample-out').textContent = T(examples[i].output);
   });
-  const lineStart = .35, lineDrawn = .62, speechEnd = 3.95, openingEnd = 4.05;
+  const lineStart = .15, lineDrawn = .5, speechEnd = 3.95 * tempo, openingEnd = 4.05 * tempo;
+  function endOpening() {
+    opening = false;
+    delete root.dataset.opening;
+    try { sessionStorage.setItem('portfolio-greeted', '1'); } catch { /* Optional storage. */ }
+  }
+  // If the browser holds back animation frames, the greeting must not keep the page empty.
+  if (opening) setTimeout(() => { if (opening && !document.hidden) { endOpening(); sync(); } }, 4000);
   let focus = .5, focusTarget = .5;
   function wordCenter(word) {
     const box = voiceSvg.getBoundingClientRect();
@@ -62,8 +70,7 @@
   function greeting(time) {
     if (opening) {
       if (time > openingEnd || paused) {
-        opening = false;
-        delete root.dataset.opening;
+        endOpening();
         focusTarget = .5;
       } else {
         const phase = time < lineStart ? 'blank' : 'voice';
