@@ -11,17 +11,17 @@
     'intro.alias': '<span class="w">Voit</span> <span class="w">kutsua</span> <span class="w">minua</span> <em class="w">Willeksi.</em>',
     'intro.message': 'Rakennan tekoälytyökaluja keskusteluihin yli kielirajojen,<br class="wide-break"> teknisten piirustusten lukemiseen ja puhehaastatteluihin.',
     'intro.explore': 'Katso työni', 'intro.cv': 'Katso CV (englanniksi)',
-    'intro.w1': 'Suomi–kiina-tulkki', 'intro.w2t': 'Hitsausagentti', 'intro.w2': 'Lukee putkipiirustuksia',
+    'intro.w1': 'Tulkkisovellus App Storessa', 'intro.w2t': 'Hitsausagentti', 'intro.w2': 'Lukee putkipiirustuksia',
     'intro.w3': 'Kyselyt puhumalla', 'intro.w4t': 'Opinnäytetyö', 'intro.w4': 'Kärpäsen aivot ohjaavat autoa',
 
     // Silto
-    'si.kicker': 'Oma tuote · Android · tehty yksin',
+    'si.kicker': 'Oma tuote · iPhone ja Android · tehty yksin',
     'si.subtitle': 'Suomea ja kiinaa puhuvat jakavat yhden puhelimen. Kumpikin puhuu omaa kieltään, ja Silto tulkkaa noin sekunnissa.',
     'si.c1': '<strong>Arkipuhetta on vaikea tunnistaa.</strong> Ihmiset sanovat <i lang="fi">mä oon</i>, eivät <i lang="fi">minä olen</i>. Oikeilla äänitteillä Silto tunnisti sanoja, jotka GPT-Live ohitti.',
     'si.c2': '<strong>Yksi mikrofoni, kaksi kieltä.</strong> Kenenkään ei tarvitse painaa nappia. Silto päättelee jokaisen lauseen käännössuunnan itse.',
     'si.c3': '<strong>Merkitys kulkee lauseesta toiseen.</strong> Suomen <i lang="fi">hän</i> on kiinaksi joko ”hän (mies)” tai ”hän (nainen)”. Silto lukee edellisen lauseen, joten ”siskoni … hän” kääntyy muotoon <span lang="zh">她</span>.',
     'si.m1': 'puheesta käännökseen', 'si.m2': 'oikea käännössuunta',
-    'si.visit': 'Avaa silto.fi', 'si.notes': 'Miksi tämä oli vaikeaa',
+    'si.store': 'Lataa App Storesta', 'si.visit': 'Avaa silto.fi', 'si.notes': 'Miksi tämä oli vaikeaa',
     'si.n1t': 'Miksi suomen ja kiinan välille on niin vähän työkaluja',
     'si.n1': 'Tulkkaussovellukset tehdään yleensä suurille kielipareille. Suomi ja kiina ovat molemmat koneelle vaikeita, eikä keskustelussa ole aikaa korjata virheitä. Silto on tehty tilanteisiin, joissa tällä on väliä: lääkärissä, koulussa ja asiakaspalvelussa.',
     'si.n2t': 'Arkisen suomen tunnistaminen',
@@ -35,7 +35,7 @@
     'si.n5': 'Puheentunnistus korjaa jatkuvasti kuulemaansa. Silto näyttää luonnoksen puheen aikana, kääntää vain vahvistetut lauseet ja vaihtaa rivin huomaamattomasti, jos myöhäinen korjaus saapuu.',
     'si.n6t': 'Yksityiskohdat oikein',
     'si.n6': 'Lääketieteellinen testijoukko tarkistaa kieltolauseet, numerot, annokset ja yksiköt, ja sen tulokset ratkaisivat käännösmallin. Yli 500 automaattista testiä vartioi koko ketjua.',
-    'si.n7': 'Suunnittelin ja rakensin kaiken itse: Flutter-sovelluksen, Node.js-palvelimen, puheketjun, käyttäjätilit ja Stripe-maksut. Demo on käsikirjoitettu keskustelu Samsungin Android-puhelimella.',
+    'si.n7': 'Suunnittelin ja rakensin kaiken itse: Flutter-sovelluksen, Node.js-palvelimen, puheketjun, käyttäjätilit, Stripe-maksut ja sovelluksen sisäiset ostot. Sovellus on ollut App Storessa joulukuusta 2026. Demo on käsikirjoitettu keskustelu Samsungin Android-puhelimella.',
     'si.full': 'Katso Android-tallenne täysikokoisena', 'si.rec': 'Android-tallenne',
 
     // Weld
@@ -144,7 +144,7 @@
   const META = {
     en: {title: document.title, description: document.querySelector('meta[name="description"]')?.content || ''},
     fi: {title: 'Wei Yechuan – tekoälysovelluksia alusta loppuun',
-         description: 'Wei Yechuan (Wille), ohjelmistokehittäjä Turusta. Silto-tulkkaussovellus suomen ja kiinan välille, tekniset piirustukset lukeva tekoäly ja puhehaastattelualusta.'}
+         description: 'Wei Yechuan (Wille), ohjelmistokehittäjä Turusta. Silto-tulkkaussovellus suomen ja kiinan välille App Storessa, tekniset piirustukset lukeva tekoäly ja puhehaastattelualusta.'}
   };
 
   const root = document.documentElement;
